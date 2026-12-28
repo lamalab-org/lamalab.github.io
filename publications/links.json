@@ -1,23 +1,126 @@
 {
   "_comment": "Curated media / news / companion links per DOI (keys are case-insensitive). Shown under each paper. arXiv entries are keyed by their arXiv DOI, e.g. 10.48550/arXiv.2604.18805.",
-
   "10.1038/s41557-025-01815-x": [
-    { "label": "chembench.lamalab.org", "url": "http://chembench.lamalab.org/" },
-    { "label": "Chemistry World", "url": "https://www.chemistryworld.com/news/large-language-models-are-better-than-humans-at-answering-chemistry-questions/4020562.article" },
-    { "label": "State of AI 2025", "url": "https://www.stateof.ai" },
-    { "label": "research briefing", "url": "https://www.nature.com/articles/s41557-025-01865-1" }
+    {
+      "label": "ChemBench",
+      "url": "https://chembench.lamalab.org/",
+      "kind": "related"
+    },
+    {
+      "label": "Chemistry World",
+      "url": "https://www.chemistryworld.com/news/large-language-models-are-better-than-humans-at-answering-chemistry-questions/4020562.article",
+      "kind": "news"
+    },
+    {
+      "label": "State of AI 2025",
+      "url": "https://www.stateof.ai/2025",
+      "kind": "related"
+    },
+    {
+      "label": "Research briefing",
+      "url": "https://www.nature.com/articles/s41557-025-01865-1",
+      "kind": "related"
+    },
+    {
+      "label": "University of Jena",
+      "url": "https://www.uni-jena.de/en/319550/artificial-intelligence-in-modern-chemistry",
+      "kind": "news"
+    },
+    {
+      "label": "Behind the Paper",
+      "url": "https://communities.springernature.com/posts/behind-the-chembench-paper-measuring-ai-s-chemistry-capabilities",
+      "kind": "blog"
+    }
   ],
   "10.1038/s42256-023-00788-1": [
-    { "label": "MIT Technology Review", "url": "https://www.technologyreview.com/2023/03/25/1070275/chatgpt-revolutionize-economy-decide-what-looks-like/" },
-    { "label": "Nature News", "url": "https://www.nature.com/articles/d41586-024-00347-7" }
+    {
+      "label": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/2023/03/25/1070275/chatgpt-revolutionize-economy-decide-what-looks-like/",
+      "kind": "news"
+    },
+    {
+      "label": "Nature News",
+      "url": "https://www.nature.com/articles/d41586-024-00347-7",
+      "kind": "news"
+    },
+    {
+      "label": "EPFL",
+      "url": "https://actu.epfl.ch/news/gpt-3-transforms-chemical-research/",
+      "kind": "news"
+    }
   ],
   "10.1038/s43588-025-00836-3": [
-    { "label": "research briefing", "url": "https://www.nature.com/articles/s43588-025-00871-0" }
+    {
+      "label": "Research briefing",
+      "url": "https://www.nature.com/articles/s43588-025-00871-0",
+      "kind": "related"
+    },
+    {
+      "label": "University of Jena",
+      "url": "https://www.uni-jena.de/en/342056/the-limits-of-ai-in-materials-science",
+      "kind": "news"
+    },
+    {
+      "label": "FAIRmat",
+      "url": "https://fairmat-nfdi.eu/lisenews/New-FAIRmat-publication-in-Nature-Computational-Science",
+      "kind": "news"
+    }
   ],
   "10.1039/d4cs00913d": [
-    { "label": "matextract.pub", "url": "https://matextract.pub/" }
+    {
+      "label": "MatExtract book",
+      "url": "https://matextract.pub/",
+      "kind": "related"
+    }
   ],
   "10.48550/arxiv.2604.18805": [
-    { "label": "Science News", "url": "https://www.sciencenews.org/article/ai-ignore-evidence-trust-science" }
+    {
+      "label": "Science News",
+      "url": "https://www.sciencenews.org/article/ai-ignore-evidence-trust-science",
+      "kind": "news"
+    },
+    {
+      "label": "Helmholtz-Zentrum Berlin",
+      "url": "https://www.helmholtz-berlin.de/pubbin/news_seite?nid=34086&seitenid=76918&sprache=en",
+      "kind": "news"
+    }
+  ],
+  "10.1038/s41524-026-02382-6": [
+    {
+      "url": "https://doi.org/10.48550/arXiv.2607.08470",
+      "label": "Preprint",
+      "kind": "related"
+    },
+    {
+      "label": "Forschungszentrum Jülich",
+      "url": "https://www.fz-juelich.de/en/ias/ias-9/news-and-events/news/copy_of_matbind-one-shared-space-for-four-kinds-of-materials-data",
+      "kind": "news"
+    }
+  ],
+  "10.1021/acs.jcim.6c02662": [
+    {
+      "url": "https://doi.org/10.26434/chemrxiv.15006114/v1",
+      "label": "Preprint",
+      "kind": "related"
+    }
+  ],
+  "10.1038/s41467-026-73846-y": [
+    {
+      "label": "University of Jena",
+      "url": "https://www.uni-jena.de/en/427152/artificial-intelligence-evaluates-chemical-spectra-in-minutes",
+      "kind": "news"
+    }
+  ],
+  "10.1038/s43588-026-01045-2": [
+    {
+      "label": "Helmholtz AI",
+      "url": "https://www.helmholtz.ai/detail/why-ai-language-models-struggle-to-see-where-atoms-sit-in-a-material/",
+      "kind": "news"
+    },
+    {
+      "label": "HIPOLE Jena",
+      "url": "https://www.hipole-jena.de/en/news/blind-spot-for-the-arrangement-of-atoms/",
+      "kind": "news"
+    }
   ]
 }

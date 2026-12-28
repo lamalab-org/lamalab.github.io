@@ -1,0 +1,8 @@
+<div class="person" id="{{ .File.ContentBaseName }}">
+{{ if .Params.image }}<a href="{{ .RelPermalink }}"><img src="/images/{{ .Params.image }}" alt="{{ .Title }}" loading="lazy"></a>{{ else }}<span aria-hidden="true" class="monogram">{{ .Params.initials }}</span>{{ end }}
+<div><h3>{{ if .Params.bio }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}</h3>
+<em>{{ .Params.role }}{{ with .Params.period }} · {{ . }}{{ end }}</em><p>{{ .Params.bio }}</p>
+<div class="contacts">
+{{ $labels := dict "globe" "Website" "envelope" "Email" "github" "GitHub" "google-scholar" "Scholar" "orcid" "ORCID" "linkedin" "LinkedIn" "bluesky" "Bluesky" "twitter" "X" }}
+{{ range .Params.social }}{{ if .url }}<a href="{{ .url }}">{{ index $labels .icon | default .icon }}</a>{{ end }}{{ end }}
+</div></div></div>

@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="lead"><div><h1>Alumni</h1><p>Some of the people who spent time in the group and what they’ve been working on since we met.</p></div>
+<aside><span>Life in the group</span><a href="/team/">Current members</a><a href="/gallery/">Photos</a></aside></div>
+{{ range .Pages.ByTitle }}
+<article class="alum">
+{{ partial "profile.html" . }}
+{{ partial "connections.html" . }}
+</article>
+{{ end }}
+{{ end }}

@@ -1,8 +1,8 @@
 ---
-title: "kevin maik jablonka"
-role: "pi"
+title: "Kevin Maik Jablonka"
+role: "Principal investigator"
 image: "team/kevin.jpg"
-bio: "i am a chemist by training and diffused into machine learning. i did my phd at epfl and moved directly after it, in june 2023, to jena."
+bio: "I am a chemist by training and diffused into machine learning. I did my PhD at EPFL and moved to Jena directly afterwards, in June 2023."
 social:
   - icon: "globe"
     url: "https://kjablonka.com/"

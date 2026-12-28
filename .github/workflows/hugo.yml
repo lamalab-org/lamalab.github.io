@@ -31,20 +31,10 @@ jobs:
         run: |
           wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
           && sudo dpkg -i ${{ runner.temp }}/hugo.deb
-      - name: Install Dart Sass
-        run: sudo snap install dart-sass
       - name: Checkout
         uses: actions/checkout@v4
         with:
           submodules: false
-      - name: Install Hugo theme
-        run: |
-          rm -rf themes/cactus
-          git clone https://github.com/monkeyWzr/hugo-theme-cactus.git themes/cactus
-      - name: Fix Google Analytics template
-        run: |
-          mkdir -p layouts/_internal
-          echo '<!-- Google Analytics placeholder -->' > layouts/_internal/google_analytics_async.html
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5

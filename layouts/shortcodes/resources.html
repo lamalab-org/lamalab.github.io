@@ -1,0 +1,51 @@
+{{ $categories := slice "Benchmarks" "Data" "Software" "Books & tutorials" }}
+<div id="catalogue">
+  <div class="catalogue-bar" hidden>
+    <div role="group" aria-label="Filter by resource type">
+      <button type="button" aria-pressed="true" data-kind="">All</button>
+      {{ range $categories }}<button type="button" aria-pressed="false" data-kind="{{ . }}">{{ . }}</button>{{ end }}
+    </div>
+  </div>
+  <div role="status" class="catalogue-status"></div>
+  {{ range $categories }}
+  <div class="shelf" data-category="{{ . }}">
+    <h2>{{ . }}</h2>
+    <div class="resources">
+    {{ range where site.Data.resources "category" . }}
+      <div class="resource" id="{{ .name | urlize }}">
+        {{ with .logo }}<img src="/images/software/{{ . }}" loading="lazy" alt="">{{ end }}
+        <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+        <p>{{ .description }}</p>
+        <div class="resource-links">
+        {{ if hasPrefix .url "https://github.com/" }}<a href="{{ .url }}">Code</a>{{ end }}
+        {{ $links := .links }}
+        {{ $primary := slice "Code" "Paper" "Questions" "Results" "Leaderboard" }}
+        {{ range $label := $primary }}{{ with index $links $label }}<a href="{{ . }}">{{ $label }}</a>{{ end }}{{ end }}
+        {{ range $label, $url := $links }}{{ if not (in $primary $label) }}<a href="{{ $url }}">{{ $label }}</a>{{ end }}{{ end }}
+        </div>
+      </div>
+    {{ end }}
+    </div>
+  </div>
+  {{ end }}
+</div>
+<script>
+(() => {
+  const panel = document.getElementById('catalogue');
+  const controls = panel.querySelector('.catalogue-bar');
+  const buttons = controls.querySelectorAll('button');
+  const shelves = panel.querySelectorAll('.shelf');
+  for (const button of buttons) button.addEventListener('click', () => {
+    const kind = button.dataset.kind;
+    for (const b of buttons) b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+    let matches = 0;
+    for (const shelf of shelves) {
+      shelf.hidden = kind !== '' && kind !== shelf.dataset.category;
+      if (!shelf.hidden) matches += shelf.querySelectorAll('.resource').length;
+    }
+    panel.querySelector('[role=status]').textContent = kind ?
+      matches + (matches === 1 ? ' resource' : ' resources') : '';
+  });
+  controls.hidden = false;
+})();
+</script>

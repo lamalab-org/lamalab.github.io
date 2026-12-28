@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026-12-19",
+    "doi": "10.1021/acs.jcim.6c02662",
+    "text": "[Openclatura](https://openclatura.org/), our tool for naming molecules from their structures, is now [published in *JCIM*](https://doi.org/10.1021/acs.jcim.6c02662)."
+  },
+  {
+    "date": "2026-12-08",
+    "text": "Kevin placed second in the [academics Early Career Award 2027](https://www.zeit-verlagsgruppe.de/pressemitteilung/dr-jingyuan-xu-erhaelt-den-academics-early-career-award-2027/)."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "We contributed to the [2026 roadmap on digitalising materials science](https://doi.org/10.1088/2515-7639/ae9010).",
+    "doi": "10.1088/2515-7639/ae9010"
+  },
+  {
+    "date": "2026-11-23",
+    "text": "At our group retreat we discussed how we choose the problems we work on and how we deal with conflicts in science. We also had an improv theatre session."
+  },
+  {
+    "date": "2026-11-14",
+    "doi": "10.1038/s41524-026-02382-6",
+    "text": "Our [paper on MatBind](https://doi.org/10.1038/s41524-026-02382-6) appeared in *npj Computational Materials*."
+  },
+  {
+    "date": "2026-11-06",
+    "text": "Kevin won the [AI for Discovery Award](https://www.nature.com/immersive/aifordiscovery/winners/index.html) from Nature Awards and the BCG X AI Science Institute in the Energy, Environment & Agriculture category."
+  },
+  {
+    "date": "2026-10-12",
+    "doi": "10.1038/s43588-026-01045-2",
+    "text": "Does a language model use the positions of the atoms when it predicts a material’s properties? [Nawaf’s paper on MatText](https://doi.org/10.1038/s43588-026-01045-2) appeared in *Nature Computational Science*."
+  },
+  {
+    "date": "2026-09-15",
+    "text": "On the group blog, we wrote about why [capable AI is not reliable AI](https://lamalaborg.substack.com/p/capable-ai-is-not-reliable-ai)."
+  }
+]

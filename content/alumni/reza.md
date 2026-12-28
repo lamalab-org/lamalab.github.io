@@ -1,12 +1,14 @@
 ---
-title: "reza aliakbari"
-role: "master student"
+title: "Reza Aliakbari"
+role: "Master’s student"
+project: "MatText"
+project_url: "https://lamalab-org.github.io/MatText/"
+project_description: "Reza helped with MatText, our benchmark for studying how language models use information about the composition and structure of materials."
 image: "team/reza.jpg"
-bio: "an engineer who is good at math and likes programming"
+bio: "An engineer who is good at math and likes programming."
 social:
   - icon: "github"
     url: "https://github.com/r3zu"
   - icon: "linkedin"
-    url: "https://www.linkedin.com/in/reza-aliakbari-b93576211?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BhSdtJ7S9RgamM3Tn4Sn5Eg%3D%3D"
+    url: "https://www.linkedin.com/in/reza-aliakbari-b93576211/"
 ---
-

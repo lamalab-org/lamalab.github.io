@@ -1,28 +1,26 @@
-we care about disseminating knowledge.
+---
+title: "Teaching"
+---
 
-we have developed tutorials: 
+## In Jena
 
-- [hands-on tutorial building llms and llm-based agents](https://github.com/lamalab-org/llm-tutorial)
-- [tutorial on building rag (in german)](https://lamalab-org.github.io/rag-tutorial/)
-- [tutorial on basics of ml for materials science](https://github.com/kjappelbaum/ml_molsim)
+At Friedrich Schiller University Jena we offer a seminar on Critical Aspects of AI with colleagues from sociology and a lecture on Advanced Methods in Digital Chemistry. Together with the Steinbeck group, who lead the organization, we also run the seminar [Current Topics in Cheminformatics](https://lamalab-org.github.io/toolminutes/).
 
-as well as online books: 
+With Christoph Steinbeck we are also working on [bringing digital tools into lab courses](https://www.uni-jena.de/en/348062/innovative-ideas-for-university-teaching).
 
-- [on data extraction](https://matextract.pub)
-- [on general purpose models](https://gpmbook.lamalab.org)
+## Tutorials and interactive tools
 
-and interactive apps: 
+- [Building LLMs and LLM-based agents](https://github.com/lamalab-org/llm-tutorial)
+- [Retrieval-augmented generation](https://lamalab-org.github.io/rag-tutorial/) (in German)
+- [Machine learning for materials science](https://github.com/kjappelbaum/ml_molsim)
+- [Interactive IR spectroscopy](https://ir.cheminfo.org)
 
-- [for teaching ir spectroscopy](https://ir.cheminfo.org)
+## Books
 
-we have also written about teaching and mentorship: 
+- [Data extraction for materials science](https://matextract.pub)
+- [General-purpose models in chemistry and materials science](https://gpmbook.lamalab.org)
+- [A little textbook on thermodynamics](https://link.springer.com/book/10.1007/978-3-658-17021-9) (in German)
 
-- [with other cas future leaders](https://pubs.acs.org/doi/full/10.1021/acscentsci.3c00500)
-- [and about teaching digital chemistry](https://www.cell.com/chem/fulltext/S2451-9294(24)00536-9)
+## Teaching and mentoring
 
-we also have written a [tiny textbook (in german)](https://link.springer.com/book/10.1007/978-3-658-17021-9) about thermodynamics.
-
-
-at fsu jena, we currently offer a seminar (with sociology) on "critical aspects of ai" and a lecture on "advanced methods in digital chemistry". we also run the seminar "current topics in cheminformatics" in collaboration with the steinbeck group (who leads the organization). some notes about it can be found [here](https://lamalab-org.github.io/toolminutes/).
-
-in collaboration with christoph steinbeck we also work on [bringing digital tools to lab courses](https://www.uni-jena.de/en/348062/innovative-ideas-for-university-teaching). 
+We have also written about [mentoring with other CAS Future Leaders](https://pubs.acs.org/doi/full/10.1021/acscentsci.3c00500) and about [teaching digital chemistry](https://www.cell.com/chem/fulltext/S2451-9294(24)00536-9).

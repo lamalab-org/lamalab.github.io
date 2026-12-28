@@ -1,7 +1,29 @@
 {{ define "main" }}
-<div class="content">
-    <section>
-        {{ .Content }}
-    </section>
+<div class="opening"><div>
+<h1>What does a chemist <i>know that a model doesn’t?</i></h1>
+<p>We are curious about how materials and chemical processes work. There is still so much that feels like alchemy. Sometimes it matters in a reaction whether you stir or shake. And it is very unclear which of these details matter.</p>
+<p>What we find very curious is that people improve over time. And there are experts. Very often they can only rationalize what they did after the fact. At LamaLab we try to learn some of this tacit knowledge with models and, in turn, to understand what the models learned.</p>
 </div>
+<figure><img src="/images/vial.svg" alt="Vial with a magnified view of a scratch in the glass"><figcaption>Was there a scratch in the vial? This is typically quite difficult to find out from a paper.</figcaption></figure></div>
+<section id="news" aria-labelledby="news-title">
+<div class="news-head"><h2 id="news-title">News</h2><a href="/news/">All news →</a></div>
+{{ partial "news.html" . }}</section>
+<section id="research">
+<div class="more"><h2>Our research</h2><a href="/publications/">Explore the publication map →</a></div>
+<div class="line"><div><h3>What did we actually measure?</h3>
+<p>When we train a model, we often give it a molecular structure. But what we measured was a spectrum. How much of the information in that spectrum did we lose along the way?</p></div>
+{{ partial "example.html" "Perception" }}</div>
+<div class="line"><div><h3>How did you know to try that?</h3><p>A lot of what an experienced chemist knows never makes it into a paper. We’re interested in how much of this knowledge we can recover by looking at the choices people made in many different experiments.</p></div>
+{{ partial "example.html" "Reasoning" }}</div>
+<div class="line"><div><h3>How much chemistry does a model know?</h3><p>Very often we compare the performance of one model with that of another model. When developing ChemBench, we were also very curious to find out how well chemists would do on the very same questions.</p></div>
+{{ partial "example.html" "Evaluation" }}</div>
+<div class="line"><div><h3>What would you do differently in the lab?</h3><p>For instance, we’d like to know how to change the reaction conditions to obtain a particular arrangement of monomers in a polymer. This is something we can actually try out with our experimental colleagues.</p></div>
+{{ partial "example.html" "Action" }}</div>
+</section>
+<section class="end"><div><h2>The group</h2>
+<p>We’re based in Jena, Germany, at <a href="https://www.uni-jena.de/">Friedrich Schiller University Jena</a> and the <a href="https://www.hipole-jena.de/">Helmholtz Institute for Polymers in Energy Applications Jena</a> (HIPOLE). <a href="https://kjablonka.com/">Kevin Maik Jablonka</a> leads the group.</p>
+<p>Thinking of joining us? Have a look at <a href="/team/">who’s here</a> and <a href="https://lamalab-org.github.io/group-handbook/#joining-the-group">how we work</a>. Please use the <a href="https://forms.fillout.com/t/eoGA7AhnAKus">application form</a> to tell us what you’d like to work on and why you’d like to do this with us.</p></div>
+<aside><span>Life in the group</span><p><a href="/gallery/">Photos</a> · <a href="/alumni/">Alumni</a> · <a href="/mentoring/">Mentoring</a> · <a href="/msc/">Master’s projects</a></p><p>HIPOLE is a joint institute of the university and <a href="https://www.helmholtz-berlin.de/">Helmholtz-Zentrum Berlin</a>.</p></aside>
+</section>
+<details><summary>Who supports our work?</summary><p class="minor">The Carl Zeiss Foundation supports our group as the CZS Research Group Polymers in Energy Applications. Our work has also received support from Merck and Intel through the <a href="https://community.intel.com/t5/Blogs/Thought-Leadership/Big-Ideas/Intel-and-Merck-KGaA-Darmstadt-Germany-Fund-Semiconductor/post/1478514">AWASES Research Center</a>, <a href="https://www.openphilanthropy.org/grants/friedrich-schiller-university-jena-analytical-chemistry-benchmark/">Open Philanthropy</a>, the Helmholtz Foundation Model Initiative through <a href="https://www.chemgeo.uni-jena.de/en/11781/helmholtz-supports-sol-ai-foundation-model-project">SOL-AI</a>, the German Research Foundation through <a href="https://www.uni-jena.de/286000/die-legosteine-von-morgen-anfertigen-koennen">COIN</a> and the Carl Zeiss Foundation through <a href="https://www.carl-zeiss-stiftung.de/themen-projekte/uebersicht-projekte/detail/nanoliver-nanopartikelsysteme-und-innovative-makromolekuele-zur-selektiven-modulation-des-mikromilieus-der-leber">Nano@Liver</a>.</p></details>
 {{ end }}

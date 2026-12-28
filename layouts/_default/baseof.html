@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+{{ partial "head.html" . }}
+<body id="top">
+<header class="mast">
+<a class="identity" href="/" aria-label="LamaLab home"><img src="/images/lama.svg" width="63" height="55" alt=""><span>Lab for AI in<br>Materials Science</span></a>
+<nav aria-label="Main">
+<a href="/#research">Research</a>
+{{ range slice "team" "publications" "benches" "teaching" "mentoring" }}
+{{ with site.GetPage . }}<a href="{{ .RelPermalink }}" {{ if or (eq . $) (.IsAncestor $) }}aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}
+{{ end }}
+<a href="https://lamalaborg.substack.com/">Blog</a>
+<a href="https://lamalab-org.github.io/group-handbook/">Handbook</a>
+</nav></header>
+<main>{{ block "main" . }}{{ end }}</main>
+{{ partial "footer.html" . }}
+</body></html>

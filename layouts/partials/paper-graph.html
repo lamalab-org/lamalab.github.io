@@ -1,0 +1,104 @@
+{{- $map := site.Data.mapselection -}}
+{{- $people := slice -}}
+{{- range $map.people -}}
+  {{- $profile := or (site.GetPage (printf "/team/%s" .)) (site.GetPage (printf "/alumni/%s" .)) -}}
+  {{- with $profile }}{{ $people = $people | append . }}{{ end -}}
+{{- end -}}
+<figure class="research-graph" id="research-graph" aria-label="How our research questions, papers and people are connected">
+  <div class="graph-head"><span>Questions</span><span>Selected papers</span><span>People</span></div>
+  <div class="graph-body">
+    <svg aria-hidden="true" class="graph-lines" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="graph-areas">
+    {{ range $key := slice "perception" "evaluation" "reasoning" "action" }}
+      {{ $t := index (where site.Data.publications.threads "name" $key) 0 }}
+      <a class="graph-area" data-area="{{ $key }}" href="#references" style="--area:{{ $t.color }}" aria-label="{{ $key }}. {{ index $map.areas $key }}">
+        <strong>{{ $key | humanize }}</strong><small>{{ index $map.areas $key }}</small>
+      </a>
+    {{ end }}</div>
+    <div class="graph-papers">
+    {{ range $choice := $map.papers }}
+      {{ range $p := where site.Data.publications.papers "doi" $choice.doi }}
+        {{ if gt (len $p.authors) 1 }}
+          {{ $names := slice }}{{ $ids := slice }}
+          {{ range $people }}
+            {{ if in $p.authors (.Params.publication_name | default .Title) }}
+              {{ $ids = $ids | append .File.ContentBaseName }}{{ $names = $names | append .Title }}
+            {{ end }}
+          {{ end }}
+          <a class="graph-paper" href="#pub-{{ replaceRE "[^a-zA-Z0-9]+" "-" $p.doi }}" data-areas="{{ delimit $p.pillars " " }}" data-authors="{{ delimit $ids " " }}" aria-label="{{ $choice.name }}. {{ $choice.detail }} {{ $p.title }}. {{ delimit $p.pillars ", " }}. {{ delimit $names ", " }}.">
+            <strong>{{ $choice.name }}</strong><small>{{ $choice.detail }}</small><span class="short-question">{{ $choice.short }}</span>
+          </a>
+        {{ end }}
+      {{ end }}
+    {{ end }}</div>
+    <div class="graph-people">
+    {{ range $people }}
+      <a data-member="{{ .File.ContentBaseName }}" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+        <span>{{ if eq .File.ContentBaseName "sadra" }}Sadra{{ else }}{{ index (split .Title " ") 0 }}{{ end }}</span>
+        <span class="surname"> {{ if eq .File.ContentBaseName "sadra" }}Aghajani{{ else }}{{ delimit (after 1 (split .Title " ")) " " }}{{ end }}</span>
+      </a>
+    {{ end }}</div>
+  </div>
+  <figcaption><i>Fig. 1</i> The lines connect our research questions to papers and to people who worked on them, including alumni. Select a paper to read what we wanted to find out.</figcaption>
+</figure>
+<script>
+(() => {
+ const board=document.querySelector('.graph-body'), lines=board.querySelector('svg');
+ const ns='http://www.w3.org/2000/svg';
+ const papers=[...board.querySelectorAll('.graph-paper')];
+ const areas=[...board.querySelectorAll('[data-area]')], people=[...board.querySelectorAll('[data-member]')];
+ const nodes=[...papers,...areas,...people];
+ const paths=[];
+ function draw(){
+   lines.replaceChildren(); paths.length=0;
+   const box=board.getBoundingClientRect();
+   const pos=(el,end) => {
+     const b=el.getBoundingClientRect();
+     return [b[end]-box.left+(end==='left'?-5:5),b.top+b.height/2-box.top];
+   };
+   function svg(tag,attrs){
+     const n=document.createElementNS(ns,tag);
+     for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+     lines.appendChild(n);return n;
+   }
+   function connect(source,dest,paper,side,color){
+     const [a,b]=pos(source,'right'),[c,d]=pos(dest,'left'),m=(c-a)*.49;
+     const path=svg('path',{d:'M'+a+' '+b+' C'+(a+m)+' '+b+' '+(c-m)+' '+d+' '+c+' '+d,stroke:color,fill:'none'});
+     paths.push({path,paper,side});
+   }
+   for(const p of papers){
+     const matches=areas.filter(a=>p.dataset.areas.split(' ').includes(a.dataset.area));
+     const ink=a=>getComputedStyle(a).getPropertyValue('--area').trim();
+     for(const a of matches)connect(a,p,p,a,ink(a));
+     for(const who of people.filter(a=>p.dataset.authors.split(' ').includes(a.dataset.member)))
+       connect(p,who,p,who,matches.length?ink(matches[0]):'#906958');
+   }
+   for(const a of nodes){
+     for(const side of (papers.includes(a)?['left','right']:areas.includes(a)?['right']:['left'])){
+       const [x,y]=pos(a,side);
+       svg('circle',{cx:x,cy:y,r:areas.includes(a)?4:2.6,fill:areas.includes(a)?getComputedStyle(a).getPropertyValue('--area'):'#73524a'});
+     }
+   }
+ }
+ function highlight(node){
+   const keep=new Set(node&&papers.includes(node)?[node]:paths.filter(e=>e.side===node).map(e=>e.paper));
+   const active=new Set(keep);
+   for(const e of paths){
+     const lit=keep.has(e.paper);
+     if(lit)active.add(e.side);
+     e.path.classList.toggle('lit',lit);
+     e.path.classList.toggle('dim',!!node&&!lit);
+   }
+   for(const a of nodes)a.classList.toggle('related',active.has(a));
+ }
+ nodes.forEach(a=>{
+   a.addEventListener('mouseenter',()=>highlight(a));
+   a.addEventListener('focus',()=>highlight(a));
+   a.addEventListener('mouseleave',()=>highlight(board.contains(document.activeElement)?document.activeElement:null));
+   a.addEventListener('blur',()=>highlight(null));
+ });
+ draw();
+ document.fonts.ready.then(draw);
+ new ResizeObserver(draw).observe(board);
+})();
+</script>

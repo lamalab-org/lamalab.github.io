@@ -1,0 +1,12 @@
+{{ $choice := index site.Data.examples . }}
+<aside><span>{{ . }}</span>
+{{ $matches := where site.Data.publications.papers "doi" $choice.doi }}
+{{ if and (eq (len $matches) 1) (gt (len (index $matches 0).authors) 1) }}
+  {{ with index $matches 0 }}
+  <a href="{{ .url }}">{{ $choice.label }}</a>
+  <small>{{ index .authors 0 }} et al. · {{ .year }}</small>
+  {{ end }}
+{{ else }}
+  <a href="/publications/">Browse publications</a>
+{{ end }}
+</aside>

@@ -10,8 +10,8 @@ Classification degrades gracefully: a strong LLM reads the abstract
 (ANTHROPIC_API_KEY) -> keyword heuristic. An explicit pillar in dois.txt always
 wins. The figure is anchored on the pillars (no embeddings needed).
 
-Human review = edit data/publications.json directly. Local annotations in dois.txt
-remain authoritative. Paper inclusion normally comes from dois.txt; automated syncs
+Review assignments in dois.txt and supplementary coverage in links.json.
+These files take precedence over automatic suggestions and imported links. Paper inclusion normally comes from dois.txt; automated syncs
 can instead supply lamalab-org/outputs/outputs/publications.yaml.
 
 Usage:
@@ -28,6 +28,7 @@ import os
 import re
 import sys
 import time
+from urllib.parse import urlsplit
 from collections.abc import Mapping
 from pathlib import Path
 
@@ -36,6 +37,8 @@ import requests
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 DOIS_FILE = HERE / "dois.txt"
+VERSIONS = json.loads((HERE / "versions.json").read_text())
+FALLBACK = json.loads((HERE / "fallback.json").read_text())
 CACHE_DIR = HERE / ".cache"
 OUT_FILE = REPO / "data" / "publications.json"
 
@@ -62,6 +65,35 @@ def load_links() -> dict:
         return {k.lower(): v for k, v in json.loads(LINKS_FILE.read_text()).items()}
     except Exception:                                      # noqa: BLE001
         return {}
+
+
+def merge_links(*groups: list) -> list[dict]:
+    """Project public link fields only. Earlier groups override duplicate URLs or labels."""
+    result, urls, labels = [], set(), set()
+    for group in groups:
+        if not isinstance(group, list):
+            continue
+        for item in group:
+            if not isinstance(item, Mapping):
+                continue
+            url, label = item.get("url"), item.get("label")
+            if not isinstance(url, str) or not isinstance(label, str):
+                continue
+            url, label = url.strip(), label.strip()
+            try:
+                parts = urlsplit(url)
+                if parts.scheme not in ("https", "http") or not parts.hostname or parts.username:
+                    continue
+            except ValueError:
+                continue
+            identity = (parts.netloc.lower(), parts.path.rstrip("/"), parts.query, parts.fragment)
+            if not label or identity in urls or label.casefold() in labels:
+                continue
+            kind = "news" if item.get("kind") == "news" else "related"
+            result.append({"label": label, "url": url, "kind": kind})
+            urls.add(identity)
+            labels.add(label.casefold())
+    return result
 
 
 def load_dotenv() -> None:
@@ -190,7 +222,7 @@ def read_outputs(path: Path) -> list[dict]:
     curated = ({entry["doi"].lower(): entry for entry in read_dois()}
                if DOIS_FILE.exists() else {})
     type_map = {"paper": "peer-reviewed", "preprint": "preprint", "editorial": "editorial"}
-    entries, seen = [], set()
+    entries, by_doi = [], {}
     for index, output in enumerate(outputs, start=1):
         if not isinstance(output, Mapping):
             sys.exit(f"invalid outputs publications file {path}: "
@@ -200,15 +232,21 @@ def read_outputs(path: Path) -> list[dict]:
         if not entry:
             continue
         key = entry["doi"].lower()
-        if key in seen:
+        final = VERSIONS.get(key)
+        if final:
+            entry = _parse_identifier(final)
+            key = final.lower()
+        if key in by_doi:
+            existing = by_doi[key]
+            existing["media"] = merge_links(existing["media"], output.get("media"))
             continue
-        seen.add(key)
-
+        entry["media"] = merge_links(output.get("media"))
+        by_doi[key] = entry
         local = curated.get(key, {})
         raw_type = str(output.get("type", "")).lower()
         entry["pillars"] = local.get("pillars", [])
-        entry["venue"] = local.get("venue") or output.get("venue")
-        entry["type"] = local.get("type") or type_map.get(raw_type, raw_type or None)
+        entry["venue"] = local.get("venue") or (None if final else output.get("venue"))
+        entry["type"] = "peer-reviewed" if final else (local.get("type") or type_map.get(raw_type, raw_type or None))
         entry["role"] = local.get("role")
         entry["highlight"] = bool(local.get("highlight") or output.get("highlight"))
         entries.append(entry)
@@ -308,6 +346,8 @@ def _arxiv(arxiv_id: str) -> dict:
 
 def fetch(entry: dict, force: bool) -> dict | None:
     doi = entry["doi"]
+    if doi.lower() in FALLBACK:
+        return FALLBACK[doi.lower()].copy()
     cache = _cache_path(doi)
     if cache.exists() and not force:
         return json.loads(cache.read_text())
@@ -379,7 +419,7 @@ PILLAR_BLURB = {
                   "they only look capable.",
     "action": "predictions experimentalists can act on, starting from the recipes and "
               "processing conditions they control.",
-    "community": "perspectives, education, and community-building around AI for chemistry.",
+    "community": "field-wide perspectives, roadmaps, workshops, mentoring and education.",
 }
 # short descriptions (for embedding-based auto-suggestion) and keyword fallbacks
 PILLAR_DESC = {
@@ -413,6 +453,8 @@ PILLAR_KEYWORDS = {
 
 def _keyword_pillars(text: str) -> list[str]:
     t = f" {text.lower()} "
+    if re.search(r"\b(roadmap on|roadmap for|workshop report|workshops in 20\d\d|mentorship)\b", t[:125]):
+        return ["community"]
     scores = {p: sum(t.count(k) for k in kws) for p, kws in PILLAR_KEYWORDS.items()}
     best = max(scores, key=scores.get)
     return [best] if scores[best] > 0 else ["community"]
@@ -443,7 +485,7 @@ def _llm_classify(papers: list[dict]) -> list[list[str]] | None:
     prompt = (
         "You assign scientific papers to a research group's threads. The four "
         f"research threads:\n{pillar_block}\n- community: non-research outputs "
-        "(editorials, comments, education, perspectives).\n\n"
+        "(field-wide roadmaps, workshop reports, education and perspectives).\n\n"
         "For each paper, pick ONE or TWO threads. Assign a second thread whenever "
         "the paper makes a genuine, substantive contribution to it — many of this "
         "group's papers legitimately span two threads (e.g. a benchmark that is "
@@ -494,6 +536,7 @@ def classify_pillars(papers: list[dict], texts: list[str], force: bool = False) 
     need = []
     for i, p in enumerate(papers):
         if p.get("pillars"):                               # explicit annotation wins
+            p["pillar_auto"] = False
             continue
         cached = cache.get(p["doi"].lower())
         if cached:
@@ -528,20 +571,18 @@ def main() -> None:
     print(f"fetching metadata for {len(entries)} DOIs ...")
 
     papers = []
+    links = load_links()
     for entry in entries:
         rec = fetch(entry, args.force)
         if rec:
+            rec["media"] = merge_links(links.get(entry["doi"].lower()), entry.get("media"))
             rec["highlighted"] = entry["highlight"]
             rec["pillars"] = entry["pillars"] or None       # explicit annotation, else LLM fills
             rec["type"] = entry["type"] or ("preprint" if _is_preprint(rec["doi"]) else "peer-reviewed")
             print(f"  ✓ {rec['year']}  {rec['title'][:70]}")
             papers.append(rec)
-    if not papers:
-        sys.exit("no papers resolved — check the DOIs")
-
-    links = load_links()                                   # curated media/news per DOI
-    for p in papers:
-        p["media"] = links.get(p["doi"].lower(), [])
+    if len(papers) != len(entries):
+        sys.exit("Incomplete metadata. Retry or add a verified record to fallback.json before updating the catalogue.")
 
     texts = [f"{p['title']}. {p.get('abstract', '')}".strip() for p in papers]
     print("classifying into research threads ...")

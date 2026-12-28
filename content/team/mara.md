@@ -1,8 +1,8 @@
 ---
-title: "mara schilling-wilhelmi"
-role: "phd student"
+title: "Mara Schilling-Wilhelmi"
+role: "PhD student"
 image: "team/mara.jpg"
-bio: "i did my master's degree in chemistry at the friedrich-schiller university jena, germany and i became a phd student in kevin's lab in october 2024. i focus on developing benchmarks for the chemistry domain, extracting information from published data with vision language models, and applying this data to predict polymer reactions."
+bio: "I did my master’s degree in chemistry at Friedrich Schiller University Jena and became a PhD student in Kevin’s lab in October 2024. I develop benchmarks for chemistry, extract information from published data with vision-language models and use these data to predict polymer reactions."
 social:
   - icon: "orcid"
     url: "https://orcid.org/0009-0007-4392-5918"

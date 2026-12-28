@@ -1,21 +1,55 @@
-
 ---
-title: "Master's thesis topic ideas"
+title: "Master’s projects"
 ---
 
-this list is not exhaustive and only supposed to give starting points for collaborative development of specific project ideas.
+We’d like to develop the project with you. If you’re interested in doing your master’s thesis with us, please use the [application form](https://forms.fillout.com/t/eoGA7AhnAKus) and tell us which of these ideas you find interesting and why. Of course, you can also suggest a project of your own.
 
-# project ideas
-| project | lead/supervisor | description |
-|---------|-----------------|-------------|
-| mechanism parsing & lift training | martiño ríos-garcía | parse mechanism explanations from books/webpages for common reactions, then train using [language interfaced finetuning (lift)](https://arxiv.org/abs/2206.06565) to potentially improve performance of models like [flower](https://www.nature.com/articles/s41586-025-09426-9) |
-| organic data extraction | martiño ríos-garcía | multiple directions possible: extract all protocols from orgsyn (high-value data), or other organic chemistry extraction tasks |
-| flexible polymer data extraction | mara schilling-wilhelmi | focus on flexible extraction pipelines rather than extraction quality improvement, leveraging strong capabilities of recent models (e.g., gemini) |
-| chempile subset & model training | adrian mirza | create or contribute to building a curated subset of [chempile](https://chempile.lamalab.org) and train a model on it |
-| iupac-smiles bootstrapping | adrian mirza | bootstrapping iupac-smiles conversion (and potentially nmr bootstrapping) using verifable rewards |
-| llm-agent for data schema updates | | if we extract data, we might need to adjust the data schema on the fly or adjust synonym maps. llm-based agents should be able to implement this. |
-| finetuning of open models for data extraction | | we have now many results from extraction pipelines. based on those we should be able to perform distillation to have our "own" open models to perform  data extraction | 
-| implement tooling that can count electrons in inorganic compounds | sadra aghajani | for various downstream tasks - e.g., test and use of chemical heuristics - it would be great to have tooling that can reliably count electrons in inorganic compounds | 
-| llm-based materials descriptions as gnn node embeddings | |  in some cases, we have only "fuzzy" material descriptions. llms can provide embeddings for those that we can use in gnns |
-| parserbench | | writing file-conversion tools is one of the most promising applications for making research-data management scale. to be able to develop those systems, we need a reliable benchmark for the parser-writing performance | 
-| text-to-dsl | | tune models to formalize their reasoning as domain-specific language that can more formally be verified and scaled | 
+## Reaction mechanisms and synthesis
+
+### Parsing reaction mechanisms · Martiño Ríos-García
+
+Extract explanations of common reaction mechanisms from books and websites. Use [language-interfaced fine-tuning (LIFT)](https://arxiv.org/abs/2206.06565) to test whether these explanations improve models such as [FlowER](https://www.nature.com/articles/s41586-025-09426-9).
+
+### Organic chemistry data · Martiño Ríos-García
+
+One possibility is to extract all the experimental protocols from *Organic Syntheses*. We are also interested in other data extraction tasks in organic chemistry.
+
+### Flexible polymer data extraction · Mara Schilling-Wilhelmi
+
+Explore how models such as Gemini can make data extraction pipelines easier to adapt to new questions.
+
+## Training and evaluating models
+
+### Curating ChemPile · Adrian Mirza
+
+Build a curated subset of [ChemPile](https://chempile.lamalab.org) and train a model on it.
+
+### Converting IUPAC names and SMILES · Adrian Mirza
+
+Use verifiable rewards to bootstrap conversion between IUPAC names and SMILES. We could also explore whether this works for NMR.
+
+### Updating data schemas
+
+Develop LLM agents that adapt a data schema or synonym map as new information is extracted.
+
+### Fine-tuning open models
+
+Use the outputs of our existing extraction pipelines to distill their capabilities into open models for data extraction.
+
+## Chemical representations and tools
+
+### Counting electrons · Sadra Aghajani
+
+Build a tool that reliably counts electrons in inorganic compounds. We would like to use it to test chemical heuristics.
+
+### Materials descriptions as node embeddings
+
+Explore whether embeddings of imprecise material descriptions from language models are useful as node features for graph neural networks.
+
+### ParserBench
+
+Build a benchmark for systems that write file conversion tools for research data management.
+
+### From text to a domain-specific language
+
+Train models to express their reasoning in a domain-specific language so we can formally verify it at scale.

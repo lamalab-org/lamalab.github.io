@@ -1,6 +1,5 @@
 ---
-title: "Posts"
-description: "Blog posts from the Lab for AI in Materials Science"
+title: "From the group"
 ---
 
-here you will find updates from our research group, insights into AI, materials science and chemistry, and thoughts on the latest developments in our field.
+You can also find [What is LamaLab reading?](https://lamalaborg.substack.com/) on our blog.

@@ -1,0 +1,76 @@
+{
+  "areas": {
+    "perception": "What did we actually measure?",
+    "evaluation": "What did the model actually learn?",
+    "reasoning": "How do we decide what matters?",
+    "action": "What would you do differently in the lab?"
+  },
+  "papers": [
+    {
+      "doi": "10.1038/s41467-026-73846-y",
+      "name": "SECS",
+      "detail": "Which molecule could have produced the spectra we measured?",
+      "short": "Identifying a molecule",
+      "context": "Very often several molecular structures are consistent with a spectrum we measured. As chemists we would typically look at several spectra together. With SECS we do this with a model. We could even identify cases in which the structure reported in a paper didn’t fit the measurements."
+    },
+    {
+      "doi": "10.26434/chemrxiv.15006406/v1",
+      "name": "ChemFuse",
+      "detail": "Can we learn from structures in one dataset and spectra in another?",
+      "short": "Combining spectra and structures",
+      "context": "What do we do if one group reports the structures of the molecules they worked with and another group reports their NMR spectra? With ChemFuse we use molecules for which we have both to teach a model which spectrum goes with which structure. We can then use data from both groups to predict molecular properties."
+    },
+    {
+      "doi": "10.1038/s43588-025-00836-3",
+      "name": "MaCBench",
+      "detail": "Can a model tell how the pieces of a lab setup fit together?",
+      "short": "Reading a lab setup",
+      "context": "If we wanted to repeat an experiment based on a photo of the setup, it would help to know how the pieces of equipment are connected. In MaCBench we found that models could identify almost every piece of equipment. Figuring out how they were arranged relative to each other was much more difficult."
+    },
+    {
+      "doi": "10.1038/s43588-026-01045-2",
+      "name": "MatText",
+      "detail": "Does it matter to a language model where the atoms are in a crystal?",
+      "short": "Do atom positions matter?",
+      "context": "If a language model can predict a property of a crystal, did it learn anything about the arrangement of the atoms? With MatText we could vary how much the answer depended on which atoms were present and how much it depended on their positions. The models did very well when it was sufficient to know which atoms were there. They struggled when it mattered where the atoms were."
+    },
+    {
+      "doi": "10.1038/s41557-025-01815-x",
+      "name": "ChemBench",
+      "detail": "How do chemists and language models do on the same questions?",
+      "short": "Models and chemists",
+      "context": "How well would we do on the questions we use to test language models? On average, the best models did better than the best chemists in our study. What worries us is how confident the models sometimes were when they got very basic things wrong."
+    },
+    {
+      "doi": "10.48550/arXiv.2604.18805",
+      "name": "AI scientists",
+      "detail": "Does a model change its mind when an experiment contradicts it?",
+      "short": "Changing one’s mind",
+      "context": "We would expect a scientist to reconsider a hypothesis if an experiment contradicted it. When we looked at how AI agents arrived at their answers, we found that they often ignored the results of their own experiments. We would have missed this had we only checked whether they completed the task."
+    },
+    {
+      "doi": "10.48550/arXiv.2602.04696",
+      "name": "ACE-Mol",
+      "detail": "What makes two molecules similar for the property we want to predict?",
+      "short": "Similar in what way?",
+      "context": "Two molecules can be very similar in one respect and very different in another. With ACE-Mol we can tell the model in words which property we are interested in. To teach it to pay attention to different parts of a molecule, we use questions we can answer directly from the structure, for instance whether it contains a particular group of atoms."
+    },
+    {
+      "doi": "10.26434/chemrxiv.15004102/v2",
+      "name": "PolyCARP",
+      "detail": "Can we change the sequence of building blocks in a polymer by changing the solvent?",
+      "short": "Changing the solvent",
+      "context": "Even if we start with the same two building blocks, we can end up with very different sequences along a polymer chain. We went through more than 1,200 papers to find out under which conditions people had run their reactions. We can now use these data to decide which solvent to try if we want a particular arrangement of the building blocks."
+    }
+  ],
+  "people": [
+    "adrian",
+    "sreekanth",
+    "anagha",
+    "martino",
+    "gordan",
+    "sadra",
+    "nawaf",
+    "mara"
+  ]
+}

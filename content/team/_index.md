@@ -1,10 +1,6 @@
 ---
-title: "Team"
+title: "People"
 ---
+We are the Lab for AI in Materials Science at Friedrich Schiller University Jena and HIPOLE Jena.
 
-if you want to join the team, please contact us [via this form](https://forms.fillout.com/t/eoGA7AhnAKus) - we are always happy to speak to potential new team members at all levels.
-each new hire is an opportunity for us to bring in a different perspective, and we are always eager to diversify our team further.
-
-we value doing impactful work. [but we do not believe in rushing things, but instead aim for a sustainable pace.](https://kjablonka.com/blog/posts/take_it_easy/)
-
-for students pursuing a masters degree, we compiled a list of potential topics [here](../msc/). however, we are happy to also explore projects beyond this list. 
+If you’d like to join us, please use the [application form](https://forms.fillout.com/t/eoGA7AhnAKus). What would you like to work on? And why would you like to do this in our group? You might also be interested in what Kevin wrote about [taking the time to do research well](https://kjablonka.com/blog/posts/take_it_easy/).
