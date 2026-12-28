@@ -118,17 +118,23 @@
         " Mausam",
         "N. M. Anoop Krishnan"
       ],
-      "venue": "arXiv preprint",
+      "venue": "NeurIPS 2026 (Position Paper Track)",
       "year": 2026,
       "abstract": "A growing body of work pursues AI scientists capable of end-to-end autonomous scientific discovery. This position paper argues that although they already function as co-scientists, agentic AI scientists are not built for autonomous scientific discovery. We identify the following challenges in building and deploying autonomous AI scientists: (1) Problem selection is influenced by the McNamara fallacy; (2) Agents are built on large language models (LLMs) whose training corpora omit tacit procedural and failure knowledge of laboratory practice; (3) Preference optimisation during post-training compresses output diversity toward consensus; and (4) Most scientific benchmarks measure single-turn prediction accuracy and lack feedback from physical experiments back to the computational model. These challenges are not just questions of scale and scaffolding; they require revisiting fundamental design choices. To build truly autonomous AI scientists, we recommend scientific simulations as verifiers for training, a persistent, mutable epistemic state that carries beliefs and shifting objectives across an investigation, the establishment of a centralized preregistration repository for all AI-generated hypotheses, and application driven by scientific need rather than tool affordance.",
       "citations": null,
-      "media": [],
+      "media": [
+        {
+          "label": "NeurIPS programme",
+          "url": "https://neurips.cc/virtual/2026/poster/140033",
+          "kind": "related"
+        }
+      ],
       "highlighted": false,
       "pillars": [
         "reasoning",
         "evaluation"
       ],
-      "type": "preprint",
+      "type": "peer-reviewed",
       "pillar_auto": false
     },
     {
