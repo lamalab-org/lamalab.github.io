@@ -16,7 +16,7 @@
 
 # Reviewed by topic. The community section includes field-wide reports and perspectives.
 10.1088/2515-7639/ae9010          # 2026 roadmap on digitalising materials science {community, type=editorial}
-arXiv:2605.08956                  # Limits of autonomous AI scientists {reasoning, evaluation}
+arXiv:2605.08956                  # Limits of autonomous AI scientists {reasoning, evaluation, type=peer-reviewed, venue=NeurIPS 2026 (Position Paper Track)}
 arXiv:2604.18805                  # AI scientists and experimental evidence {evaluation, reasoning}
 arXiv:2601.17807                  # PERLA, extracting and validating device data {perception, reasoning}
 arXiv:2602.04696                  # ACE-Mol, task-specific molecular representations {reasoning}

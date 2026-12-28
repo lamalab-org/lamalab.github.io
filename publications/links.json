@@ -122,5 +122,12 @@
       "url": "https://www.hipole-jena.de/en/news/blind-spot-for-the-arrangement-of-atoms/",
       "kind": "news"
     }
+  ],
+  "10.48550/arxiv.2605.08956": [
+    {
+      "label": "NeurIPS programme",
+      "url": "https://neurips.cc/virtual/2026/poster/140033",
+      "kind": "related"
+    }
   ]
 }
