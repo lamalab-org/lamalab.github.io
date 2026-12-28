@@ -3,7 +3,8 @@
     "perception": "What did we actually measure?",
     "evaluation": "What did the model actually learn?",
     "reasoning": "How do we decide what matters?",
-    "action": "What would you do differently in the lab?"
+    "action": "What would you do differently in the lab?",
+    "community": "Which ideas from other fields are useful to chemists?"
   },
   "papers": [
     {
@@ -56,21 +57,38 @@
       "context": "Two molecules can be very similar in one respect and very different in another. With ACE-Mol we can tell the model in words which property we are interested in. To teach it to pay attention to different parts of a molecule, we use questions we can answer directly from the structure, for instance whether it contains a particular group of atoms."
     },
     {
+      "doi": "10.1021/acs.jcim.6c02662",
+      "name": "Openclatura",
+      "detail": "How do we get from a drawing of a molecule to its systematic name?",
+      "short": "Naming a molecule",
+      "context": "If we draw the same molecule in two different ways, we would like to get the same name for it. To do so we need to decide, for instance, which chain of atoms to use as the starting point for the name. In Openclatura we wrote down the rules a computer needs to make these decisions."
+    },
+    {
       "doi": "10.26434/chemrxiv.15004102/v2",
       "name": "PolyCARP",
       "detail": "Can we change the sequence of building blocks in a polymer by changing the solvent?",
       "short": "Changing the solvent",
       "context": "Even if we start with the same two building blocks, we can end up with very different sequences along a polymer chain. We went through more than 1,200 papers to find out under which conditions people had run their reactions. We can now use these data to decide which solvent to try if we want a particular arrangement of the building blocks."
+    },
+    {
+      "doi": "10.1021/acs.chemrev.5c00583",
+      "name": "General-purpose models",
+      "detail": "Can a model help us predict a property we’ve only measured a few times?",
+      "short": "One model for many tasks",
+      "context": "Very often we have a lot of data in chemistry. But if you ask how often somebody measured the property you are interested in for the class of molecules you work on, you might be left with very few data points. In this review we asked how much it helps to start with a model that has already learned to do many other things."
     }
   ],
   "people": [
     "adrian",
     "sreekanth",
+    "gordan",
     "anagha",
     "martino",
-    "gordan",
-    "sadra",
+    "kevin",
     "nawaf",
-    "mara"
+    "sadra",
+    "rostislav",
+    "mara",
+    "meiling_sun"
   ]
 }

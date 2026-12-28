@@ -160,7 +160,7 @@ img{max-width:100%;height:auto}
 .graph-head span:nth-child(2){text-align:center}
 .graph-body{position:relative;padding:.6em 0}
 .graph-body>div{display:grid;position:relative}
-.graph-areas{grid-template-rows:repeat(4,1fr)}
+.graph-areas{grid-template-rows:2fr 3fr 3fr 1fr 1fr}
 .graph-papers,.graph-people{grid-auto-rows:1fr}
 .graph-body a{display:block;align-self:center;color:var(--ink);text-decoration:none;padding:.38em 0;overflow-wrap:normal}
 .graph-body a:focus-visible,.graph-body a:hover,.graph-body a.related{color:var(--accent)}
@@ -213,4 +213,15 @@ img{max-width:100%;height:auto}
  .graph-papers a{padding:.52em 0}
  .graph-papers a strong{font-style:normal}
  .prose .paper-context{font-size:16px}
+}
+
+.graph-area[data-area="community"] strong{color:#895617}
+.graph-lines .authorship:not(.lit):not(.dim){opacity:.36}
+.graph-lines .dim{opacity:.055}
+.graph-people a{overflow-wrap:normal}
+.graph-paper strong{overflow-wrap:anywhere}
+@media(max-width:550px){
+ .graph-head,.graph-body{grid-template-columns:22% 33% 22%}
+ .graph-area[data-area="community"] strong{font-size:.89em}
+ .graph-paper strong{font-size:.98em}
 }

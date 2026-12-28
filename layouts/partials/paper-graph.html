@@ -1,24 +1,49 @@
 {{- $map := site.Data.mapselection -}}
+{{- $choices := $map.papers -}}
 {{- $people := slice -}}
-{{- range $map.people -}}
+{{- $profiles := where site.RegularPages "Section" "in" (slice "team" "alumni") -}}
+{{- /* The list specifies display order only. Consider every other profile too. */ -}}
+{{- $order := $map.people -}}
+{{- range $profiles -}}
+  {{- $id := .File.ContentBaseName -}}
+  {{- if not (in $order $id) }}{{ $order = $order | append $id }}{{ end -}}
+{{- end -}}
+{{- range $order -}}
   {{- $profile := or (site.GetPage (printf "/team/%s" .)) (site.GetPage (printf "/alumni/%s" .)) -}}
-  {{- with $profile }}{{ $people = $people | append . }}{{ end -}}
+  {{- with $profile -}}
+    {{- $author := .Params.publication_name | default .Title -}}
+    {{- $matches := slice -}}
+    {{- range site.Data.publications.papers -}}
+      {{- if and (in .authors $author) (or (gt (len .authors) 1) (ne $profile.File.ContentBaseName "kevin")) -}}
+        {{- $matches = $matches | append . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $matches -}}
+      {{- $people = $people | append . -}}
+      {{- /* Include one paper for new contributors even before a question has been written. */ -}}
+      {{- if not (intersect (apply $matches "index" "." "doi") (apply $choices "index" "." "doi")) -}}
+        {{- $first := index $matches 0 -}}
+        {{- $label := index site.Data.maplabels (lower $first.doi) | default $first.title -}}
+        {{- $choices = $choices | append (dict "doi" $first.doi "name" $label "detail" "" "short" "") -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 <figure class="research-graph" id="research-graph" aria-label="How our research questions, papers and people are connected">
   <div class="graph-head"><span>Questions</span><span>Selected papers</span><span>People</span></div>
   <div class="graph-body">
     <svg aria-hidden="true" class="graph-lines" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="graph-areas">
-    {{ range $key := slice "perception" "evaluation" "reasoning" "action" }}
+    {{ range $key := slice "perception" "evaluation" "reasoning" "action" "community" }}
       {{ $t := index (where site.Data.publications.threads "name" $key) 0 }}
       <a class="graph-area" data-area="{{ $key }}" href="#references" style="--area:{{ $t.color }}" aria-label="{{ $key }}. {{ index $map.areas $key }}">
         <strong>{{ $key | humanize }}</strong><small>{{ index $map.areas $key }}</small>
       </a>
     {{ end }}</div>
     <div class="graph-papers">
-    {{ range $choice := $map.papers }}
+    {{ range $choice := $choices }}
       {{ range $p := where site.Data.publications.papers "doi" $choice.doi }}
-        {{ if gt (len $p.authors) 1 }}
+        {{ if or (gt (len $p.authors) 1) (not (in $p.authors "Kevin Maik Jablonka")) }}
           {{ $names := slice }}{{ $ids := slice }}
           {{ range $people }}
             {{ if in $p.authors (.Params.publication_name | default .Title) }}
@@ -64,6 +89,7 @@
    function connect(source,dest,paper,side,color){
      const [a,b]=pos(source,'right'),[c,d]=pos(dest,'left'),m=(c-a)*.49;
      const path=svg('path',{d:'M'+a+' '+b+' C'+(a+m)+' '+b+' '+(c-m)+' '+d+' '+c+' '+d,stroke:color,fill:'none'});
+     if (side.dataset.member) path.classList.add('authorship');
      paths.push({path,paper,side});
    }
    for(const p of papers){
@@ -79,12 +105,15 @@
        svg('circle',{cx:x,cy:y,r:areas.includes(a)?4:2.6,fill:areas.includes(a)?getComputedStyle(a).getPropertyValue('--area'):'#73524a'});
      }
    }
+   if (activeNode) highlight(activeNode);
  }
+ let activeNode=null;
  function highlight(node){
+   activeNode=node;
    const keep=new Set(node&&papers.includes(node)?[node]:paths.filter(e=>e.side===node).map(e=>e.paper));
    const active=new Set(keep);
    for(const e of paths){
-     const lit=keep.has(e.paper);
+     const lit=keep.has(e.paper) && (!node.dataset.member || !e.side.dataset.member || node===e.side);
      if(lit)active.add(e.side);
      e.path.classList.toggle('lit',lit);
      e.path.classList.toggle('dim',!!node&&!lit);
@@ -92,7 +121,7 @@
    for(const a of nodes)a.classList.toggle('related',active.has(a));
  }
  nodes.forEach(a=>{
-   a.addEventListener('mouseenter',()=>highlight(a));
+   a.addEventListener('mousemove',()=>{ if (activeNode !== a) highlight(a); });
    a.addEventListener('focus',()=>highlight(a));
    a.addEventListener('mouseleave',()=>highlight(board.contains(document.activeElement)?document.activeElement:null));
    a.addEventListener('blur',()=>highlight(null));
