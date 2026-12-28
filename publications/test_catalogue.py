@@ -23,11 +23,30 @@ class CatalogueTest(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as tmp:
             catalogue = Path(tmp) / "publications.json"
-            build.retain_missing_citations(refreshed, catalogue)
+            build.retain_missing_metadata(refreshed, catalogue)
             self.assertIsNone(refreshed[2]["citations"])
             catalogue.write_text(json.dumps({"papers": previous}))
-            build.retain_missing_citations(refreshed, catalogue)
+            build.retain_missing_metadata(refreshed, catalogue)
         self.assertEqual([p["citations"] for p in refreshed], [None, 0, 6, 7, 0])
+
+    def test_proceedings_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "publications.yaml"
+            source.write_text("""outputs:
+- {type: conference-paper, doi: 10.52202/085713-1861}
+- {type: preprint, arxiv: '2505.12534'}
+""")
+            entry, = build.read_outputs(source)
+            self.assertEqual(entry["doi"], "10.52202/085713-1861")
+            self.assertEqual(entry["type"], "peer-reviewed")
+            catalogue = Path(tmp) / "papers.json"
+            catalogue.write_text(json.dumps({"papers": [{"doi": entry["doi"], "abstract": "Original"}]}))
+            refreshed = [{"doi": entry["doi"], "abstract": ""}, {"doi": "10.1/other", "abstract": ""}]
+            build.retain_missing_metadata(refreshed, catalogue)
+            self.assertEqual([p["abstract"] for p in refreshed], ["Original", ""])
+            refreshed[0]["abstract"] = "New"
+            build.retain_missing_metadata(refreshed, catalogue)
+            self.assertEqual(refreshed[0]["abstract"], "New")
 
     def test_curated_areas(self):
         rows = build.read_dois()

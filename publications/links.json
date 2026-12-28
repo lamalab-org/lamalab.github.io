@@ -129,5 +129,24 @@
       "url": "https://neurips.cc/virtual/2026/poster/140033",
       "kind": "related"
     }
+  ],
+  "10.52202/085713-1861": [
+    {
+      "label": "Preprint",
+      "url": "https://arxiv.org/abs/2505.12534",
+      "kind": "related"
+    }
+  ],
+  "10.48550/arxiv.2605.13826": [
+    {
+      "label": "AI4Mat workshop · NeurIPS 2026",
+      "url": "https://openreview.net/forum?id=kPNui2SFvE",
+      "kind": "related"
+    },
+    {
+      "label": "RL for Experimental Sciences workshop · NeurIPS 2026",
+      "url": "https://rl-experimental-sciences-workshop.github.io/#accepted-papers",
+      "kind": "related"
+    }
   ]
 }

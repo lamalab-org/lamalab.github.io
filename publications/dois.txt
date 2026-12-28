@@ -35,7 +35,7 @@ arXiv:2601.21618                  # WhatCounts, whether counting depends on cont
 10.1038/s41557-025-01815-x        # ChemBench {evaluation, reasoning}
 10.1038/s41557-025-01865-1        # ChemBench research briefing {evaluation, reasoning, type=editorial}
 10.1039/d4sc04401k                # Assessing fine-tuned language models against traditional methods {evaluation}
-arXiv:2505.12534                  # ChemPile, pretraining corpus for chemical models {reasoning, type=peer-reviewed, venue=NeurIPS 2025}
+10.52202/085713-1861              # ChemPile, pretraining corpus for chemical models {reasoning, type=peer-reviewed, venue=NeurIPS 2025 (Datasets and Benchmarks Track)}
 10.1039/d4cs00913d                # MatExtract, extracting data from papers {perception}
 10.1016/j.commatsci.2025.114041   # Evaluating machine learning systems {evaluation}
 10.1039/d5dd00109a                # MOFChecker, geometric and charge constraints {reasoning}

@@ -65,7 +65,7 @@
     "description": "A collection of chemical texts and data for training language models.",
     "url": "https://chempile.lamalab.org/",
     "links": {
-      "Paper": "https://doi.org/10.48550/arXiv.2505.12534",
+      "Paper": "https://doi.org/10.52202/085713-1861",
       "Code": "https://github.com/lamalab-org/chempile-scripts"
     },
     "logo": "CHEMPILE_LOGO.png"
