@@ -1,0 +1,40 @@
+<figure class="mixing">
+  {{ (resources.Get "mixing.svg").Content | safeHTML }}
+  <figcaption>
+    Can we learn from the literature when chemists stir and when they shake?
+    <span class="mix-controls" hidden>
+      <button type="button" class="replay">Replay</button>
+      <button type="button" class="still">Still image</button>
+    </span>
+  </figcaption>
+</figure>
+<script>
+(() => {
+  const figure = document.querySelector('.mixing');
+  const controls = figure.querySelector('.mix-controls');
+  const still = controls.querySelector('.still');
+  let observer;
+  function showStill() {
+    if (observer) observer.disconnect();
+    figure.classList.remove('playing');
+    still.disabled = true;
+  }
+  function play() {
+    showStill();
+    void figure.offsetWidth; // Restart even if the previous animation has finished.
+    figure.classList.add('playing');
+    still.disabled = false;
+  }
+  controls.querySelector('.replay').addEventListener('click', play);
+  still.addEventListener('click', showStill);
+  controls.hidden = false;
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.55) play();
+    }, {threshold: 0.55});
+    observer.observe(figure.querySelector('svg'));
+  } else {
+    play();
+  }
+})();
+</script>

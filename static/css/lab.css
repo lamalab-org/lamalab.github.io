@@ -22,7 +22,15 @@ h1,h2,h3,p,figure{margin:0}
 h1{font:400 clamp(44px,4.52vw,60px)/1.07 var(--book);letter-spacing:-.043em;margin:0 0 .45em}
 h1 i{display:block;text-wrap:balance;color:var(--accent);letter-spacing:-.04em}
 .opening p{max-width:36em}.opening p+p{margin-top:1em}
-figure{margin-top:-1.3em}figure img{width:96%;display:block;margin:auto}
+figure{margin-top:-1.3em}figure img,.mixing svg{width:96%;display:block;margin:auto}
+.mix-controls{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ .mix-controls:not([hidden]){display:flex;gap:1em;font:16px/1.35 var(--book);color:var(--accent);margin-top:.65em}
+ .mix-controls button{appearance:none;cursor:pointer;background:none;padding:.25em 0;border:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:#c89184;text-underline-offset:.2em}
+ .mix-controls button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ .mix-controls button:hover{color:#741f18}
+ .mix-controls button:disabled{color:var(--muted);text-decoration:none;cursor:default}
+}
 figcaption,aside,.minor,footer{font:18px/1.45 var(--book);color:var(--muted)}
 figcaption{max-width:17em;margin:.4em auto 0}
 figcaption i{color:var(--accent);margin-right:.22em}
