@@ -177,7 +177,7 @@ def read_dois(path: Path = DOIS_FILE) -> list[dict]:
     `# comment` that may carry curated annotations inside braces, e.g.
 
         10.1038/s41557-025-01815-x   # ChemBench {evaluation, corresponding, highlight}
-        arXiv:2505.12534             # ChemPile {reasoning, corresponding, venue=NeurIPS 2025}
+        10.52202/085713-1861         # ChemPile {reasoning, venue=NeurIPS 2025}
 
     Recognised: a pillar (perception|reasoning|evaluation|action), a role
     (corresponding|first|coauthor), `highlight`, and `venue=...`. These come from
@@ -221,7 +221,8 @@ def read_outputs(path: Path) -> list[dict]:
 
     curated = ({entry["doi"].lower(): entry for entry in read_dois()}
                if DOIS_FILE.exists() else {})
-    type_map = {"paper": "peer-reviewed", "preprint": "preprint", "editorial": "editorial"}
+    type_map = {"paper": "peer-reviewed", "conference-paper": "peer-reviewed",
+                "preprint": "preprint", "editorial": "editorial"}
     entries, by_doi = [], {}
     for index, output in enumerate(outputs, start=1):
         if not isinstance(output, Mapping):
@@ -556,18 +557,20 @@ def classify_pillars(papers: list[dict], texts: list[str], force: bool = False) 
 # --------------------------------------------------------------------------- #
 # main
 # --------------------------------------------------------------------------- #
-def retain_missing_citations(papers: list[dict], catalogue: Path) -> None:
-    """Keep the last count for the same DOI if the provider supplied no count."""
+def retain_missing_metadata(papers: list[dict], catalogue: Path) -> None:
+    """Some proceedings omit abstracts and citation counts. Match only by DOI."""
     if not catalogue.exists():
         return
     previous = {
-        row["doi"].lower(): row["citations"]
+        row["doi"].lower(): row
         for row in json.loads(catalogue.read_text())["papers"]
-        if row.get("citations") is not None
     }
     for paper in papers:
+        old = previous.get(paper["doi"].lower(), {})
         if paper.get("citations") is None:
-            paper["citations"] = previous.get(paper["doi"].lower())
+            paper["citations"] = old.get("citations")
+        if not paper.get("abstract") and old.get("abstract"):
+            paper["abstract"] = old["abstract"]
 
 
 def main() -> None:
@@ -598,7 +601,7 @@ def main() -> None:
     if len(papers) != len(entries):
         sys.exit("Incomplete metadata. Retry or add a verified record to fallback.json before updating the catalogue.")
 
-    retain_missing_citations(papers, OUT_FILE)
+    retain_missing_metadata(papers, OUT_FILE)
     texts = [f"{p['title']}. {p.get('abstract', '')}".strip() for p in papers]
     print("classifying into research threads ...")
     classify_pillars(papers, texts, args.force)            # fills any missing pillars
