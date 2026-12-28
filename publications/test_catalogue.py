@@ -7,6 +7,28 @@ import build
 
 
 class CatalogueTest(unittest.TestCase):
+    def test_only_missing_counts_are_restored_by_doi(self):
+        previous = [
+            {"doi": "10.48550/arXiv.2601.17807", "citations": 6},
+            {"doi": "10.1/zero", "citations": 0},
+            {"doi": "10.1/corrected", "citations": 9},
+            {"doi": "10.1/reset", "citations": 5},
+        ]
+        refreshed = [
+            {"doi": "10.1/new", "citations": None},
+            {"doi": "10.1/reset", "citations": 0},
+            {"doi": "10.48550/arxiv.2601.17807", "citations": None},
+            {"doi": "10.1/corrected", "citations": 7},
+            {"doi": "10.1/zero"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "publications.json"
+            build.retain_missing_citations(refreshed, catalogue)
+            self.assertIsNone(refreshed[2]["citations"])
+            catalogue.write_text(json.dumps({"papers": previous}))
+            build.retain_missing_citations(refreshed, catalogue)
+        self.assertEqual([p["citations"] for p in refreshed], [None, 0, 6, 7, 0])
+
     def test_curated_areas(self):
         rows = build.read_dois()
         by_doi = {row["doi"].lower(): row["pillars"] for row in rows}

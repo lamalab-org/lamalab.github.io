@@ -556,6 +556,20 @@ def classify_pillars(papers: list[dict], texts: list[str], force: bool = False) 
 # --------------------------------------------------------------------------- #
 # main
 # --------------------------------------------------------------------------- #
+def retain_missing_citations(papers: list[dict], catalogue: Path) -> None:
+    """Keep the last count for the same DOI if the provider supplied no count."""
+    if not catalogue.exists():
+        return
+    previous = {
+        row["doi"].lower(): row["citations"]
+        for row in json.loads(catalogue.read_text())["papers"]
+        if row.get("citations") is not None
+    }
+    for paper in papers:
+        if paper.get("citations") is None:
+            paper["citations"] = previous.get(paper["doi"].lower())
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true",
@@ -584,6 +598,7 @@ def main() -> None:
     if len(papers) != len(entries):
         sys.exit("Incomplete metadata. Retry or add a verified record to fallback.json before updating the catalogue.")
 
+    retain_missing_citations(papers, OUT_FILE)
     texts = [f"{p['title']}. {p.get('abstract', '')}".strip() for p in papers]
     print("classifying into research threads ...")
     classify_pillars(papers, texts, args.force)            # fills any missing pillars
