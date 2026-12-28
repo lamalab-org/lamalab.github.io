@@ -1,8 +1,8 @@
 ---
-title: "martiño rios garcia"
-role: "phd student"
+title: "Martiño Ríos-García"
+role: "PhD student"
 image: "team/martino.png"
-bio: "i am chemist by training that converted into the computational side for my research. i am currently doing my phd at the friedrich schiller university jena."
+bio: "I am a chemist by training who moved into computational chemistry. I am currently doing my PhD at Friedrich Schiller University Jena."
 social:
   - icon: "orcid"
     url: "https://orcid.org/0000-0003-1507-4048"

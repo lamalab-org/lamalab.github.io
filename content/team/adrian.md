@@ -1,8 +1,8 @@
 ---
-title: "adrian mirza"
-role: "phd student"
+title: "Adrian Mirza"
+role: "PhD student"
 image: "team/adrian.jpg"
-bio: "i am a chemical engineer by training. pursued my msc at tu delft, after which moved to the group as a phd student."
+bio: "I am a chemical engineer by training. I did my MSc at TU Delft, after which I joined the group as a PhD student."
 social:
   - icon: "orcid"
     url: "https://orcid.org/0000-0003-4033-4235"

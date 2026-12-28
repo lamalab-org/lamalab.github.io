@@ -1,0 +1,18 @@
+{
+  "Perception": {
+    "doi": "10.1038/s41467-026-73846-y",
+    "label": "Determining molecular structures from raw spectra"
+  },
+  "Reasoning": {
+    "doi": "10.48550/arXiv.2601.17807",
+    "label": "A living database of experiments on perovskite solar cells"
+  },
+  "Evaluation": {
+    "doi": "10.1038/s41557-025-01815-x",
+    "label": "ChemBench · Comparing language models with chemists"
+  },
+  "Action": {
+    "doi": "10.26434/chemrxiv.15004102/v2",
+    "label": "Predicting copolymer architecture from reaction conditions"
+  }
+}

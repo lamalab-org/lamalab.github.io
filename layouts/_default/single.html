@@ -1,0 +1,6 @@
+{{ define "main" }}<article class="prose">
+<h1>{{ .Title }}</h1>{{ with .Params.author }}<p class="by">{{ . }} · {{ $.Date.Format "2 January 2006" }}</p>{{ end }}
+{{ with .Params.header_image }}<img src="/images/posts/{{ . }}" alt="">{{ end }}
+{{ with .Params.intro }}<p>{{ . | markdownify }}</p>{{ end }}
+{{ if .Params.role }}{{ partial "profile.html" . }}{{ partial "connections.html" . }}{{ else }}{{ .Content }}{{ end }}
+</article>{{ end }}

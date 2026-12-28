@@ -1,0 +1,163 @@
+[
+  {
+    "category": "Benchmarks",
+    "name": "ChemBench",
+    "description": "How well do language models answer chemistry questions? Compare their answers with those of chemists.",
+    "url": "https://chembench.lamalab.org/",
+    "links": {
+      "Questions": "https://huggingface.co/datasets/jablonkagroup/ChemBench",
+      "Leaderboard": "https://huggingface.co/spaces/jablonkagroup/ChemBench-Leaderboard",
+      "Paper": "https://doi.org/10.1038/s41557-025-01815-x",
+      "Code": "https://github.com/lamalab-org/chembench",
+      "Results": "https://huggingface.co/datasets/jablonkagroup/ChemBench-Results"
+    },
+    "logo": "CHEMBENCH_LOGO_NO_BACK.png"
+  },
+  {
+    "category": "Benchmarks",
+    "name": "MaCBench",
+    "description": "What happens if we give a model a spectrum, a plot or a picture of a lab setup?",
+    "url": "https://macbench.lamalab.org/",
+    "links": {
+      "Questions": "https://huggingface.co/datasets/jablonkagroup/MaCBench",
+      "Leaderboard": "https://huggingface.co/spaces/jablonkagroup/MaCBench-Leaderboard",
+      "Paper": "https://doi.org/10.1038/s43588-025-00836-3",
+      "Code": "https://github.com/lamalab-org/macbench",
+      "Results": "https://huggingface.co/datasets/jablonkagroup/MaCBench-Results",
+      "Ablations": "https://huggingface.co/datasets/jablonkagroup/MaCBench-Ablations",
+      "Prompts": "https://huggingface.co/datasets/jablonkagroup/MaCBench-Prompt-Ablations"
+    },
+    "logo": "MacBench_logo_black_wbg.png"
+  },
+  {
+    "category": "Benchmarks",
+    "name": "MatText",
+    "description": "Test whether a language model uses the positions of atoms when it predicts a material’s properties.",
+    "url": "https://lamalab-org.github.io/MatText/",
+    "links": {
+      "Paper": "https://doi.org/10.1038/s43588-026-01045-2",
+      "Code": "https://github.com/lamalab-org/MatText"
+    },
+    "logo": "mattext_logo.png"
+  },
+  {
+    "category": "Benchmarks",
+    "name": "corral",
+    "description": "Build and study agents for scientific tasks.",
+    "url": "https://lamalab-org.github.io/corral/",
+    "links": {
+      "Code": "https://github.com/lamalab-org/corral"
+    },
+    "logo": "corral.png"
+  },
+  {
+    "category": "Benchmarks",
+    "name": "What counts?",
+    "description": "Does it make a difference to a language model what we ask it to count?",
+    "url": "https://github.com/lamalab-org/whatcounts",
+    "links": {
+      "Paper": "https://doi.org/10.48550/arXiv.2601.21618"
+    }
+  },
+  {
+    "category": "Data",
+    "name": "ChemPile",
+    "description": "A collection of chemical texts and data for training language models.",
+    "url": "https://chempile.lamalab.org/",
+    "links": {
+      "Paper": "https://doi.org/10.48550/arXiv.2505.12534",
+      "Code": "https://github.com/lamalab-org/chempile-scripts"
+    },
+    "logo": "CHEMPILE_LOGO.png"
+  },
+  {
+    "category": "Data",
+    "name": "PERLA",
+    "description": "Explore experiments on perovskite solar cells extracted from the literature in the Perovskite Living Archive.",
+    "url": "https://fairmat-nfdi.github.io/perla/",
+    "links": {
+      "Paper": "https://doi.org/10.48550/arXiv.2601.17807",
+      "Code": "https://github.com/lamalab-org/perla-extract"
+    },
+    "logo": "perla.png"
+  },
+  {
+    "category": "Software",
+    "name": "Openclatura",
+    "description": "Generate a systematic name for a molecule from its structure.",
+    "url": "https://openclatura.org/",
+    "links": {
+      "Paper": "https://doi.org/10.1021/acs.jcim.6c02662",
+      "Code": "https://github.com/lamalab-org/openclatura"
+    }
+  },
+  {
+    "category": "Software",
+    "name": "SECS",
+    "description": "Propose molecular structures from 1D and 2D NMR and infrared spectra.",
+    "url": "https://github.com/lamalab-org/secs",
+    "links": {
+      "App": "https://github.com/lamalab-org/secs-app",
+      "Paper": "https://doi.org/10.1038/s41467-026-73846-y"
+    }
+  },
+  {
+    "category": "Software",
+    "name": "PolyCARP",
+    "description": "Predict the architecture of a copolymer from the monomers and the reaction conditions.",
+    "url": "https://polycarp.cheminfo.org/",
+    "links": {
+      "Paper": "https://doi.org/10.26434/chemrxiv.15004102/v2",
+      "Code": "https://github.com/lamalab-org/PolyCARP"
+    },
+    "logo": "polycarp.png"
+  },
+  {
+    "category": "Software",
+    "name": "PolyMetriX",
+    "description": "Compute polymer descriptors and build models for polymer properties.",
+    "url": "https://lamalab-org.github.io/PolyMetriX/",
+    "links": {
+      "Paper": "https://doi.org/10.1038/s41524-025-01823-y",
+      "Code": "https://github.com/lamalab-org/PolyMetriX"
+    }
+  },
+  {
+    "category": "Software",
+    "name": "PolyBind",
+    "description": "Generate embeddings from different ways of identifying a polymer.",
+    "url": "https://github.com/lamalab-org/PolyBind",
+    "links": {}
+  },
+  {
+    "category": "Books & tutorials",
+    "name": "MatExtract",
+    "description": "Work through examples of extracting materials data from scientific papers.",
+    "url": "https://matextract.pub/",
+    "links": {
+      "Paper": "https://doi.org/10.1039/d4cs00913d",
+      "Code": "https://github.com/lamalab-org/matextract-book"
+    },
+    "logo": "logo_matextract.png"
+  },
+  {
+    "category": "Books & tutorials",
+    "name": "General-Purpose Models for the Chemical Sciences",
+    "description": "An open book on language models and other general-purpose models in chemistry.",
+    "url": "https://gpmbook.lamalab.org/",
+    "links": {
+      "Paper": "https://doi.org/10.1021/acs.chemrev.5c00583",
+      "Code": "https://github.com/lamalab-org/GPMs-book"
+    },
+    "logo": "gpm_logo.png"
+  },
+  {
+    "category": "Books & tutorials",
+    "name": "Retrieval-augmented generation",
+    "description": "Work through a tutorial on retrieving documents to help a language model answer questions.",
+    "url": "https://lamalab-org.github.io/rag-tutorial/",
+    "links": {
+      "Code": "https://github.com/lamalab-org/rag-tutorial"
+    }
+  }
+]

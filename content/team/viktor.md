@@ -1,8 +1,8 @@
 ---
-title: "viktor weißenborn"
-role: "phd student"
+title: "Viktor Weißenborn"
+role: "PhD student"
 image: "team/viktor.jpg"
-bio: "i completed my bachelor's and master's in chemistry at fsu jena. i started my phd under the thwic cluster, focusing on llm-based data extraction, which i am now continuing in the lamalab group."
+bio: "I completed my bachelor’s and master’s degrees in chemistry at FSU Jena. I started my PhD in the ThWIC cluster, focusing on LLM-based data extraction, which I am now continuing at LamaLab."
 social:
   - icon: "orcid"
     url: "https://orcid.org/0009-0001-3565-8932"

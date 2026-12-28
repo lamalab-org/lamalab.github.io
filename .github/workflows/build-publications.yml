@@ -71,17 +71,26 @@ jobs:
           [[ "$FORCE_REFRESH" == "true" ]] && args+=(--force)
           python publications/build.py "${args[@]}"
 
+      - name: Check publication areas, media and homepage selection
+        run: python -m unittest discover -s publications -p "test_*.py"
+
+      - name: Select highlighted papers and awards for review
+        run: python publications/news.py upstream-outputs/outputs
+
       - name: Open pull request with refreshed data
         uses: peter-evans/create-pull-request@v6
         with:
           branch: bot/publications-data
-          title: "Refresh publications data"
-          commit-message: "chore: refresh data/publications.json"
+          title: "Refresh publications and news"
+          commit-message: "Refresh publications and news highlights"
           body: |
             Weekly automated rebuild of the publications landscape from
             `lamalab-org/outputs/outputs/publications.yaml`.
 
-            **Review before merging** — in particular the auto-generated topic names
-            (edit them in `data/publications.json`; renames are preserved on the next run).
-          add-paths: data/publications.json
+            Check new assignments marked `pillar_auto` and add corrections in
+            `publications/dois.txt` so they survive future imports. Review news,
+            dates and coverage links for each paper before merging.
+          add-paths: |
+            data/publications.json
+            data/highlights.json
           delete-branch: true

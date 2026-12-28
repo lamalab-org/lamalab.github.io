@@ -1,0 +1,51 @@
+{{- $items := slice -}}
+{{- $manual := slice -}}
+{{- range site.Data.news -}}
+  {{- if .doi -}}
+    {{- $manual = $manual | append .doi -}}
+    {{- $p := where site.Data.publications.papers "doi" .doi -}}
+    {{- if and $p (gt (len (index $p 0).authors) 1) -}}{{- $items = $items | append . -}}{{- end -}}
+  {{- else -}}{{- $items = $items | append . -}}{{- end -}}
+{{- end -}}
+{{- range site.Data.highlights -}}
+  {{- if or (not .doi) (not (in $manual .doi)) -}}
+    {{- if .doi -}}
+      {{- $p := where site.Data.publications.papers "doi" .doi -}}
+      {{- if and $p (gt (len (index $p 0).authors) 1) -}}
+        {{- $paper := index $p 0 -}}
+        {{- $items = $items | append (dict "date" .date "url" $paper.url "title" $paper.title "prefix" (printf "%s et al." (index $paper.authors 0))) -}}
+      {{- end -}}
+    {{- else -}}{{- $items = $items | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range where site.RegularPages "Section" "in" (slice "team" "alumni") -}}
+  {{- if and .Params.news_date .Params.news_text -}}
+    {{- $url := .RelPermalink -}}
+    {{- if not .Params.bio -}}{{- $url = printf "/%s/#%s" .Section .File.ContentBaseName -}}{{- end -}}
+    {{- $items = $items | append (dict "date" .Params.news_date "person" .Title "url" $url "details" .Params.news_text) -}}
+  {{- end -}}
+{{- end -}}
+{{ $rows := slice }}
+{{ range $items }}
+  {{ if and (ge (len .date) 7) (ge (substr .date 0 7) "2026-09") }}
+    {{ $rows = $rows | append (merge . (dict "month" (substr .date 0 7))) }}
+  {{ end }}
+{{ end }}
+{{ $rows = sort $rows "date" "desc" }}
+{{ $months := slice }}
+{{ range $rows }}{{ $months = $months | append .month }}{{ end }}
+{{ $months = uniq $months }}
+{{ if .IsHome }}{{ $months = first 3 $months }}{{ end }}
+<div class="announcements">
+{{ range $months }}
+  <div class="news-month">
+    <time datetime="{{ . }}">{{ time.Format "January 2006" (printf "%s-01" .) }}</time>
+    <ul>{{ range where $rows "month" . }}
+      <li>{{- if .person -}}<a href="{{ .url }}">{{ .person }}</a> {{ .details }}
+      {{- else if .text -}}{{ .text | markdownify }}
+      {{- else -}}{{ with .prefix }}{{ . }} · {{ end }}<a href="{{ .url }}">{{ .title }}</a>
+      {{- end -}}</li>
+    {{ end }}</ul>
+  </div>
+{{ end }}
+</div>

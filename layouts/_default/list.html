@@ -1,0 +1,4 @@
+{{ define "main" }}<article class="prose">
+<h1>{{ .Title }}</h1>{{ .Content }}
+{{ range .Pages }}<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
+</article>{{ end }}

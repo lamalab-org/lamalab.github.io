@@ -1,8 +1,8 @@
 ---
-title: "alan joshy "
-role: "student assistant"
+title: "Alan Joshy"
+role: "Student assistant"
 image: "team/alan.jpg"
-bio: " pursuing masters in chemistry of materials at fsu jena. exploring different facets of chemistry. currently working on data extraction for foundation models. "
+bio: "I’m pursuing a master’s in Chemistry of Materials at FSU Jena. I’m exploring different facets of chemistry and currently working on data extraction for foundation models."
 social:
   - icon: "orcid"
     url: "https://orcid.org/0009-0004-3310-2780"
@@ -11,5 +11,5 @@ social:
   - icon: "linkedin"
     url: "https://www.linkedin.com/in/alan-joshy-6511811b4/"
   - icon: "envelope"
-    url: "mailto:alan.joshy@uni-jena.de" 
+    url: "mailto:alan.joshy@uni-jena.de"
 ---

@@ -13,20 +13,11 @@
 {{ (dict "@context" "https://schema.org" "@type" "ItemList" "name" "Publications — Lab for AI in Materials Science" "itemListElement" $items) | jsonify (dict "indent" "  ") | safeJS }}
 </script>
 <style>
-    .pub-landscape { width: 100%; height: 520px; margin: 1.5rem 0 0.5rem;
-        border: 1px solid var(--border-color, #E0E0E0); border-radius: 6px; }
-    .pub-hint { font-size: 0.8rem; color: var(--secondary-color, #666); margin: 0 0 1.25rem; }
-
-    .pub-threads { list-style: none; padding: 0; margin: 0 0 1.5rem;
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.5rem 1.5rem; }
-    .pub-threads li { font-size: 0.85rem; line-height: 1.4; color: var(--text-color, #333); }
-    .pub-threads strong { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; }
-
     .pub-controls { display: flex; flex-direction: column; gap: 0.6rem; margin: 1.5rem 0 1.25rem; }
     .pub-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
     .pub-row-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
         color: var(--secondary-color, #666); margin-right: 0.2rem; min-width: 3.5rem; }
-    .pub-btn { font-family: "JetBrains Mono", monospace; font-size: 0.78rem;
+    .pub-btn { font-family: "Pagella", serif; font-size: 0.78rem;
         padding: 0.25rem 0.7rem; border: 1px solid var(--border-color, #E0E0E0);
         border-radius: 999px; background: none; color: var(--secondary-color, #666); cursor: pointer; }
     .pub-btn.active { background: var(--primary-color, #A43830); border-color: var(--primary-color, #A43830); color: #fff; }
@@ -45,47 +36,59 @@
     .pub-authors { font-style: italic; }
     .pub-tags { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; vertical-align: middle; }
     .pub-topic { display: inline-flex; align-items: center; gap: 0.35rem;
-        font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }
+        font-family: "Pagella", serif; font-size: 0.72rem; }
     .pub-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; }
-    .pub-type { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; text-transform: uppercase;
+    .pub-type { font-family: "Pagella", serif; font-size: 0.68rem; text-transform: uppercase;
         letter-spacing: 0.03em; padding: 0.05rem 0.4rem; border-radius: 3px;
         background: var(--light-bg, #FAFAFA); color: var(--secondary-color, #666);
         border: 1px solid var(--border-color, #E0E0E0); }
     .pub-abstract { font-size: 0.9rem; line-height: 1.5; color: var(--text-color, #333);
         display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .pub-abstract.open { -webkit-line-clamp: unset; }
-    .pub-more { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; background: none;
+    .pub-more { font-family: "Pagella", serif; font-size: 0.75rem; background: none;
         border: none; padding: 0.2rem 0; cursor: pointer; color: var(--primary-color, #A43830); }
     .pub-media { font-size: 0.8rem; color: var(--secondary-color, #666); margin-top: 0.35rem; }
+    .pub-media i { margin-right: .55em; }
     .pub-attrib { font-size: 0.72rem; color: var(--secondary-color, #888); margin: 1.75rem 0 0; }
 </style>
 
-<div id="pub-landscape" class="pub-landscape"></div>
-<p class="pub-hint">columns are the research threads, each row is a paper (grouped by thread) — a dot marks each membership and a line links the threads a paper spans · hover to peek · click to jump · toggle threads in the legend</p>
-
-<ul class="pub-threads">
-    {{- range $data.threads }}
-    <li><span class="pub-dot" style="background:{{ .color }}"></span> <strong>{{ .name }}</strong> — {{ .description }}</li>
-    {{- end }}
-</ul>
-
-<div class="pub-controls">
+{{ partial "paper-graph.html" . }}
+<h2 id="references">All publications</h2>
+<div class="pub-controls" hidden>
     <div class="pub-row">
-        <span class="pub-row-label">type</span>
-        <button class="pub-btn active" data-filter-type="all">all</button>
-        <button class="pub-btn" data-filter-type="peer-reviewed">peer-reviewed</button>
-        <button class="pub-btn" data-filter-type="preprint">preprints</button>
-        <button class="pub-btn" data-filter-type="editorial">editorials &amp; comments</button>
+        <span class="pub-row-label">Type</span>
+        <button class="pub-btn active" data-filter-type="all">All</button>
+        <button class="pub-btn" data-filter-type="peer-reviewed">Peer-reviewed</button>
+        <button class="pub-btn" data-filter-type="preprint">Preprints</button>
+        <button class="pub-btn" data-filter-type="editorial">Editorials &amp; comments</button>
     </div>
     <div class="pub-row">
-        <span class="pub-row-label">thread</span>
-        <button class="pub-btn active" data-filter-pillar="all">all</button>
+        <span class="pub-row-label">Area</span>
+        <button class="pub-btn active" data-filter-pillar="all">All</button>
         {{- range $data.threads }}
-        <button class="pub-btn pub-chip" data-filter-pillar="{{ .name }}" data-color="{{ .color }}"><span class="pub-dot" style="background:{{ .color }}"></span>{{ .name }}</button>
+        <button class="pub-btn pub-chip" data-filter-pillar="{{ .name }}" data-color="{{ .color }}"><span class="pub-dot" style="background:{{ .color }}"></span>{{ .name | humanize }}</button>
         {{- end }}
     </div>
 </div>
 
+<details class="pub-index"><summary>Index by year and research area</summary><div class="pub-landscape" id="pub-landscape" role="region" aria-label="Publication map">
+  <div class="matrix" id="paper-index">
+    <div class="map-head" aria-hidden="true"><span>Year</span><span>Paper</span>
+      {{ range $data.threads }}<span>{{ .name | humanize }}</span>{{ end }}
+    </div>
+    {{ range $p := $data.papers }}
+      {{ $id := printf "pub-%s" (replaceRE "[^a-zA-Z0-9]+" "-" $p.doi) }}
+      {{ $label := index site.Data.maplabels (lower $p.doi) | default $p.title }}
+      <a href="#{{ $id }}" aria-label="{{ $label }} ({{ $p.year }}), {{ delimit $p.pillars ", " }}">
+        <span class="map-year">{{ $p.year }}</span><span class="map-label">{{ $label }}</span>
+        <span class="map-areas" aria-hidden="true">{{ range $data.threads }}
+          {{ if in $p.pillars .name }}<span class="map-area"><i style="background-color:{{ .color }}"></i>{{ .name | humanize }}</span>{{ else }}<span class="map-empty"></span>{{ end }}
+        {{ end }}</span>
+      </a>
+    {{ end }}
+  </div>
+</div></details>
+<p class="result-count" role="status"></p>
 <div class="pub-list">
     {{- range $data.papers -}}
     {{- $id := printf "pub-%s" (replaceRE "[^a-zA-Z0-9]+" "-" .doi) -}}
@@ -94,129 +97,71 @@
             <a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>
         </h3>
         <div class="pub-meta">
-            <span class="pub-authors">{{ delimit (first 8 .authors) ", " }}{{ if gt (len .authors) 8 }}, et al.{{ end }}</span><br>
+            <span class="pub-authors">{{ delimit (first 8 .authors) ", " }}{{ if gt (len .authors) 8 }}<span hidden>, {{ delimit (after 8 .authors) ", " }}</span><button class="author-toggle" aria-expanded="false" onclick="this.previousElementSibling.hidden = !this.previousElementSibling.hidden; this.setAttribute('aria-expanded', String(!this.previousElementSibling.hidden));this.textContent=this.previousElementSibling.hidden ? 'Show all authors' : 'Show fewer authors'">Show all authors</button>{{ end }}</span><br>
             {{ with .venue }}{{ . }} · {{ end }}{{ .year }}{{ if .citations }}{{ if gt .citations 0.0 }} · <span title="citation count via Semantic Scholar">{{ .citations }} citations</span>{{ end }}{{ end }}
             &nbsp; <span class="pub-tags">
-                {{- range .pillars }}{{ $t := index (where $data.threads "name" .) 0 }}{{ with $t }}<span class="pub-topic"><span class="pub-dot" style="background:{{ .color }}"></span>{{ .name }}</span>{{ end }}{{ end }}
+                {{- range .pillars }}{{ $t := index (where $data.threads "name" .) 0 }}{{ with $t }}<span class="pub-topic"><span class="pub-dot" style="background:{{ .color }}"></span>{{ .name | humanize }}</span>{{ end }}{{ end }}
                 {{ if ne .type "peer-reviewed" }}<span class="pub-type">{{ .type }}</span>{{ end }}
             </span>
         </div>
+        {{ $intro := where site.Data.mapselection.papers "doi" .doi }}
+        {{ with $intro }}
+        {{ $entry := index . 0 }}
+        <div class="paper-context"><p>{{ $entry.context }}</p><a href="#research-graph">Back to the map ↑</a></div>
+        {{ else }}
         {{ with .abstract }}
         <div class="pub-abstract">{{ . }}</div>
-        <button class="pub-more" onclick="this.previousElementSibling.classList.toggle('open');this.textContent=this.previousElementSibling.classList.contains('open')?'show less':'show more'">show more</button>
+        <button class="pub-more" onclick="this.previousElementSibling.classList.toggle('open');this.textContent=this.previousElementSibling.classList.contains('open')?'Show less':'Show more'">Show more</button>
         {{ end }}
-        {{ with .media }}
-        <div class="pub-media">also: {{ range $i, $m := . }}{{ if $i }} · {{ end }}<a href="{{ $m.url }}" target="_blank" rel="noopener">{{ $m.label }}</a>{{ end }}</div>
+        {{ end }}
+        {{ $links := .media }}
+        {{ range $kind := slice "news" "related" }}
+          {{ with where $links "kind" $kind }}
+          <div class="pub-media"><i>{{ if eq $kind "news" }}Coverage{{ else }}Related{{ end }}</i> {{ range $i, $m := . }}{{ if $i }} · {{ end }}<a href="{{ $m.url }}" target="_blank" rel="noopener">{{ $m.label }}</a>{{ end }}</div>
+          {{ end }}
         {{ end }}
     </div>
     {{- end -}}
 </div>
 
-<p class="pub-attrib">metadata from CrossRef, Semantic Scholar &amp; arXiv · citation counts from Semantic Scholar · media links curated by us</p>
+<p class="pub-attrib">Metadata from CrossRef, Semantic Scholar &amp; arXiv · citation counts from Semantic Scholar</p>
 
-<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+
 <script>
 (function () {
-    var DATA = JSON.parse({{ $data | jsonify }});
-    var idOf = function (doi) { return "pub-" + doi.replace(/[^a-zA-Z0-9]+/g, "-"); };
-    var threads = DATA.threads, n = threads.length;
-    var colx = {}; threads.forEach(function (t, i) { colx[t.name] = i; });
-
-    // incidence matrix: threads are columns, papers are rows. The card list is
-    // chronological, but the figure groups rows by primary thread (singles before
-    // multis, multis by their second thread) so each column reads as a clean block.
-    var rows = DATA.papers.map(function (p) {
-        var ps = (p.pillars || []).filter(function (x) { return colx[x] !== undefined; });
-        if (!ps.length) ps = [threads[0].name];
-        var cols = ps.map(function (x) { return colx[x]; });
-        return { p: p, ps: ps, cols: cols, primary: cols[0],
-                 secondary: cols.length > 1 ? Math.max.apply(null, cols.slice(1)) : -1 };
+    const controls = document.querySelector('.pub-controls');
+    const matrix = document.getElementById('paper-index');
+    const rows = [...matrix.querySelectorAll('a')].map(link => {
+        const card = document.getElementById(link.hash.slice(1));
+        link.addEventListener('click', () => {
+            card.classList.add('flash');
+            setTimeout(() => card.classList.remove('flash'), 1500);
+        });
+        return {link, card};
     });
-    rows.sort(function (a, b) {
-        return a.primary - b.primary
-            || (a.secondary > -1 ? 1 : 0) - (b.secondary > -1 ? 1 : 0)
-            || a.secondary - b.secondary
-            || (b.p.year || 0) - (a.p.year || 0)
-            || (a.p.title < b.p.title ? -1 : 1);
-    });
-    rows.forEach(function (row, idx) { row.y = -idx; });
-    var R = rows.length;
-
-    var el = document.getElementById("pub-landscape");
-    el.style.height = Math.max(420, Math.min(1500, R * 22 + 96)) + "px";
-
-    // horizontal connector for papers spanning more than one thread
-    var lx = [], ly = [];
-    rows.forEach(function (row) {
-        if (row.cols.length > 1) {
-            lx.push(Math.min.apply(null, row.cols), Math.max.apply(null, row.cols), null);
-            ly.push(row.y, row.y, null);
+    let curType = 'all', curPillar = 'all';
+    const total = document.querySelector('.result-count');
+    function apply() {
+        let count = 0;
+        for (const {link, card} of rows) {
+            const match = (curType === 'all' || card.dataset.type === curType) &&
+                (curPillar === 'all' || card.dataset.pillars.split(' ').includes(curPillar));
+            card.hidden = link.hidden = !match;
+            if (match) count++;
         }
-    });
-    var linkTrace = { x: lx, y: ly, mode: "lines", type: "scatter", hoverinfo: "skip",
-        showlegend: false, line: { color: "rgba(120,120,120,0.4)", width: 1 } };
-
-    // one dot trace per thread (a dot wherever a paper belongs to that thread)
-    var dotTraces = threads.map(function (t) {
-        var rs = rows.filter(function (row) { return row.ps.indexOf(t.name) >= 0; });
-        return {
-            name: t.name,
-            x: rs.map(function () { return colx[t.name]; }),
-            y: rs.map(function (row) { return row.y; }),
-            customdata: rs.map(function (row) { return [row.p.title, row.p.venue || "", row.p.year, idOf(row.p.doi)]; }),
-            mode: "markers", type: "scatter",
-            marker: { color: t.color, size: 11, line: { width: 1, color: "rgba(255,255,255,0.85)" } },
-            hovertemplate: "<b>%{customdata[0]}</b><br>%{customdata[1]} · %{customdata[2]}<extra></extra>"
-        };
-    });
-
-    var layout = {
-        hovermode: "closest", dragmode: false,
-        margin: { l: 14, r: 14, t: 10, b: 40 },
-        xaxis: { showgrid: false, zeroline: false, showticklabels: false, range: [-0.6, n - 0.4], fixedrange: true },
-        yaxis: { showgrid: false, zeroline: false, showticklabels: false, range: [-(R - 1) - 1.0, 1.8], fixedrange: true },
-        legend: { orientation: "h", y: -0.04, font: { size: 11 } },
-        paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-        hoverlabel: { align: "left", bgcolor: "#fff", bordercolor: "#A43830" },
-        shapes: threads.map(function (t, i) {
-            return { type: "line", x0: i, x1: i, y0: 0.4, y1: -(R - 1) - 0.4,
-                     line: { color: "#ececec", width: 1 }, layer: "below" };
-        }),
-        annotations: threads.map(function (t, i) {
-            return { x: i, y: 1.2, text: t.name, showarrow: false, xanchor: "center", yanchor: "bottom",
-                     font: { size: 12, color: t.color } };
-        })
-    };
-
-    Plotly.newPlot(el, [linkTrace].concat(dotTraces), layout,
-                   { responsive: true, displayModeBar: false }).then(function () {
-        el.on("plotly_click", function (ev) {
-            var cd = ev.points[0].customdata; if (!cd) return;
-            var card = document.getElementById(cd[3]); if (!card) return;
-            card.scrollIntoView({ behavior: "smooth", block: "center" });
-            card.classList.add("flash");
-            setTimeout(function () { card.classList.remove("flash"); }, 1500);
-        });
-    });
-
-    // list filters: publication type AND research thread
-    var curType = "all", curPillar = "all";
-    var apply = function () {
-        document.querySelectorAll(".pub-card").forEach(function (c) {
-            var typeOk = curType === "all" || c.dataset.type === curType;
-            var pills = (c.dataset.pillars || "").split(" ");
-            var pillOk = curPillar === "all" || pills.indexOf(curPillar) >= 0;
-            c.style.display = (typeOk && pillOk) ? "" : "none";
-        });
-    };
+        total.textContent = count ? count + (count === 1 ? ' publication' : ' publications') : 'No matches. Choose All to broaden the list.';
+        matrix.closest('details').hidden = !count;
+    }
+    controls.hidden = false;
+    apply();
     var wire = function (attr, set) {
         document.querySelectorAll("[" + attr + "]").forEach(function (b) {
-            b.addEventListener("click", function () {
+            b.setAttribute("aria-pressed",b.classList.contains("active")); b.addEventListener("click", function () {
                 document.querySelectorAll("[" + attr + "]").forEach(function (x) {
-                    x.classList.remove("active");
+                    x.classList.remove("active"); x.setAttribute("aria-pressed","false");
                     if (x.dataset.color) x.style.background = x.style.borderColor = x.style.color = "";
                 });
-                b.classList.add("active");
+                b.classList.add("active"); b.setAttribute("aria-pressed","true");
                 if (b.dataset.color) { b.style.background = b.dataset.color; b.style.borderColor = b.dataset.color; b.style.color = "#fff"; }
                 set(b); apply();
             });
@@ -224,5 +169,18 @@
     };
     wire("data-filter-type", function (b) { curType = b.dataset.filterType; });
     wire("data-filter-pillar", function (b) { curPillar = b.dataset.filterPillar; });
+    document.querySelectorAll('.graph-paper').forEach(a => a.addEventListener('click', () => {
+        const card = document.getElementById(a.hash.slice(1));
+        if (card.hidden) {
+            controls.querySelector('[data-filter-type="all"]').click();
+            controls.querySelector('[data-filter-pillar="all"]').click();
+        }
+        card.classList.add('flash');
+        setTimeout(() => card.classList.remove('flash'),1500);
+    }));
+    document.querySelectorAll('.graph-area').forEach(a => a.addEventListener('click', () => {
+        controls.querySelector('[data-filter-type="all"]').click();
+        controls.querySelector('[data-filter-pillar="'+a.dataset.area+'"]').click();
+    }));
 }());
 </script>

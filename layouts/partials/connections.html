@@ -1,0 +1,11 @@
+<div class="connections">
+{{ with .Params.project }}<p><em>Project</em>{{ if $.Params.project_url }}<a href="{{ $.Params.project_url }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}{{ with $.Params.project_description }}<br>{{ . }}{{ end }}</p>{{ end }}
+{{ with .Params.next }}<p><em>After LamaLab</em><a href="{{ $.Params.next_url }}">{{ . }}</a></p>{{ end }}
+{{ $name := .Params.publication_name | default .Title }}
+{{ $papers := slice }}
+{{ range site.Data.publications.papers }}
+  {{ if and (gt (len .authors) 1) (in .authors $name) }}{{ $papers = $papers | append . }}{{ end }}
+{{ end }}
+{{ if $papers }}<em>Publications with the group</em>
+{{ range $papers }}<p><a href="{{ .url }}">{{ .title }}</a> · {{ .year }}</p>{{ end }}{{ end }}
+</div>

@@ -1,8 +1,8 @@
 ---
-title: "sreekanth kunchapu"
-role: "phd student"
+title: "Sreekanth Kunchapu"
+role: "PhD student"
 image: "team/sree.jpg"
-bio: "i am an engineer who developed a keen interest in machine learning while studying for my master's degree in chemical and energy engineering. i graduated with my master's in 2023. in the same year, i moved to jena to pursue my phd with the lamalab group. my main focus is on leveraging deep learning techniques for molecular applications."
+bio: "I am an engineer who developed a keen interest in machine learning while studying for my master’s in chemical and energy engineering. I graduated in 2023 and moved to Jena the same year to pursue my PhD at LamaLab. My main focus is deep learning for molecular applications."
 social:
   - icon: "orcid"
     url: "https://orcid.org/my-orcid?orcid=0009-0003-5752-0154"
